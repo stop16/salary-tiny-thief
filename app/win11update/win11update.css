@@ -1,0 +1,49 @@
+/* Windows 11 업데이트 화면 전용 스타일 */
+.update-screen {
+  --update-blue: #0063b1;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--update-blue);
+  color: #fff;
+  /* Windows 11: Segoe UI Variable + 맑은 고딕(Semilight). 그 외 환경은 Noto Sans KR로 대체 */
+  font-family: "Segoe UI Variable Text", "Segoe UI", "Malgun Gothic", "맑은 고딕", var(--font-fallback-kr), sans-serif;
+  font-weight: 300;
+  text-align: center;
+  cursor: none;
+  user-select: none;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+/* 크기는 실제 화면처럼 해상도(높이)에 비례: 1080p 기준 글자 약 22px */
+.update-text { margin-top: 5.2vh; font-size: max(15px, 2.05vh); line-height: 1.45; letter-spacing: 0; }
+.update-text p { margin: 0; }
+
+/* Windows 로딩 점 스피너 */
+.spinner { position: relative; width: max(40px, 6.1vh); height: max(40px, 6.1vh); }
+.spinner-dot { position: absolute; inset: 0; opacity: 0; transform: rotate(225deg); animation: orbit 5.5s infinite; }
+.spinner-dot::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 11%;
+  height: 11%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #fff;
+}
+@keyframes orbit {
+  0%   { transform: rotate(225deg); opacity: 1; animation-timing-function: ease-out; }
+  7%   { transform: rotate(345deg); animation-timing-function: linear; }
+  30%  { transform: rotate(455deg); animation-timing-function: ease-in-out; }
+  39%  { transform: rotate(690deg); animation-timing-function: linear; }
+  70%  { transform: rotate(815deg); opacity: 1; animation-timing-function: ease-out; }
+  75%  { transform: rotate(945deg); animation-timing-function: ease-out; }
+  76%  { transform: rotate(945deg); opacity: 0; }
+  100% { transform: rotate(945deg); opacity: 0; }
+}
