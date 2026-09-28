@@ -41,7 +41,7 @@ export default function Landing() {
         </header>
 
         <div className="board">
-          <Link href="/win11update" className="feature glass reveal" style={{ animationDelay: "80ms" }}>
+          <Link href="/windows-update" className="feature glass reveal" style={{ animationDelay: "80ms" }}>
             <span className="feature-icon">
               <WindowsLogo size={26} weight="fill" />
             </span>
