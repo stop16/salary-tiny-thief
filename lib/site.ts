@@ -1,0 +1,15 @@
+export const SITE_URL = "https://www.salarytinythief.com";
+export const SITE_NAME = "월급 좀도둑";
+export const SITE_DESCRIPTION =
+  "일하기 싫을 때 모니터에 띄워 두는 가짜 화면 모음. 멈춘 윈도우 업데이트처럼 일하는 척하기 좋은 화면을 설치 없이 브라우저에서 바로 띄우세요.";
+
+// 사이트맵·RSS에 노출할 페이지. 위장 화면(/win11update)은 noindex라 넣지 않습니다.
+export const pages = [
+  {
+    path: "/windows-update",
+    title: "가짜 윈도우 업데이트 화면 - 일하는 척 모니터에 띄워두기",
+    description:
+      "37%에서 멈춘 Windows 11 업데이트 화면을 브라우저 전체 화면으로 띄웁니다. 일하기 싫을 때, 자리를 비울 때 설치 없이 바로 쓰는 가짜 업데이트 화면.",
+    published: "2026-09-28",
+  },
+];

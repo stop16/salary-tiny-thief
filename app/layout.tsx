@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 // 한글 기본 폰트 (Windows에서 맑은 고딕이 없을 때의 대체 폰트로도 사용)
 const notoSansKr = Noto_Sans_KR({
@@ -9,16 +10,19 @@ const notoSansKr = Noto_Sans_KR({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "월급 좀도둑 - 일하기 싫을 때 띄워두는 일하는 척 화면 모음",
     template: "%s | 월급 좀도둑",
   },
-  description:
-    "일하기 싫을 때 모니터에 띄워 두는 가짜 화면 모음. 멈춘 윈도우 업데이트처럼 일하는 척하기 좋은 화면을 설치 없이 브라우저에서 바로 띄우세요.",
+  description: SITE_DESCRIPTION,
+  alternates: {
+    types: { "application/rss+xml": "/rss.xml" },
+  },
   openGraph: {
     type: "website",
     locale: "ko_KR",
-    siteName: "월급 좀도둑",
+    siteName: SITE_NAME,
   },
   verification: {
     other: {
