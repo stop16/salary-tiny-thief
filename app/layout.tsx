@@ -20,6 +20,11 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     siteName: "월급 좀도둑",
   },
+  verification: {
+    other: {
+      "naver-site-verification": "00d8b47d6488ca2192d054585578768c1cd3d3ba",
+    },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
