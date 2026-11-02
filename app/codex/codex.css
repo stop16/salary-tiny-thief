@@ -1,0 +1,85 @@
+/* Codex 위장 화면 전용 스타일 (전역 CSS라 모든 클래스에 cx- 접두사) */
+.cx-screen {
+  --cx-bg: #141414;
+  --cx-fg: #d6d6d6;
+  --cx-dim: #8a8a8a;
+  --cx-faint: #5e5e5e;
+  --cx-cyan: #5ccfe6;
+  --cx-green: #8bd49c;
+  --cx-red: #f07178;
+  --cx-composer: #202020;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding: 1.2em 1.6em .8em;
+  background: var(--cx-bg);
+  color: var(--cx-fg);
+  font-family: "SF Mono", Menlo, "JetBrains Mono", Consolas, "D2Coding", monospace;
+  font-size: max(13px, 1.5vh);
+  line-height: 1.5;
+  cursor: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* 내용이 넘치면 위쪽이 잘려 나가도록 아래 정렬 */
+.cx-log { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+.cx-scroll { flex-shrink: 0; }
+.cx-line { white-space: pre-wrap; word-break: break-all; min-height: 1.5em; }
+
+/* 헤더 박스 · 시작 안내 */
+.cx-header {
+  width: fit-content; min-width: 54ch; margin: .4em 0 1em;
+  padding: .2em 1.2ch; border: 1px solid var(--cx-faint); border-radius: 6px;
+}
+.cx-intro { margin-bottom: 1.2em; color: var(--cx-dim); }
+.cx-header div, .cx-intro div { white-space: pre; }
+
+/* 색·서식 */
+.cx-fg { color: var(--cx-fg); }
+.cx-dim { color: var(--cx-dim); }
+.cx-faint { color: var(--cx-faint); }
+.cx-cyan { color: var(--cx-cyan); }
+.cx-red { color: var(--cx-red); }
+.cx-bold { font-weight: 700; }
+.cx-strike { text-decoration: line-through; }
+.cx-add { color: var(--cx-green); }
+.cx-del { color: var(--cx-red); }
+.cx-ind { padding-left: 2ch; }
+.cx-ind2 { padding-left: 4ch; }
+.cx-user { margin: .2em 0; padding: .35em 0; background: #1c1c1c; color: var(--cx-fg); }
+.cx-user .cx-chev { color: var(--cx-dim); }
+
+/* 줄머리 점: 성공 초록, 실패 빨강, 진행 중 깜빡임 */
+.cx-b-ok::before, .cx-b-plain::before, .cx-b-dim::before, .cx-b-err::before, .cx-b-run::before { content: "• "; }
+.cx-b-ok::before { color: var(--cx-green); }
+.cx-b-plain::before { color: var(--cx-fg); }
+.cx-b-dim::before { color: var(--cx-dim); }
+.cx-b-err::before { color: var(--cx-red); }
+.cx-b-run::before { color: var(--cx-dim); animation: cx-pulse 1.2s ease-in-out infinite; }
+@keyframes cx-pulse { 50% { opacity: .25; } }
+
+/* 상태줄: 글자 위로 빛이 훑고 지나감 */
+.cx-status { min-height: 1.5em; margin-top: .6em; }
+.cx-shimmer {
+  background: linear-gradient(90deg, var(--cx-dim) 0%, var(--cx-dim) 40%, #fff 50%, var(--cx-dim) 60%, var(--cx-dim) 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: cx-shimmer 2.2s linear infinite;
+}
+@keyframes cx-shimmer { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+
+/* 입력창 · 하단 줄 */
+.cx-composer { margin-top: .4em; padding: .7em 1.2ch; background: var(--cx-composer); }
+.cx-composer .cx-chev { font-weight: 700; }
+.cx-placeholder { color: var(--cx-faint); }
+.cx-caret {
+  display: inline-block; width: .6em; height: 1.1em; vertical-align: -0.2em;
+  background: var(--cx-fg); animation: cx-blink 1.1s steps(1) infinite;
+}
+@keyframes cx-blink { 50% { opacity: 0; } }
+.cx-footer { padding: .3em 1.2ch 0; color: var(--cx-faint); }

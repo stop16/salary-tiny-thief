@@ -48,6 +48,9 @@ export default function About() {
               <Link href="/claude-code">가짜 Claude Code 화면</Link>: 코드를 고치다 과부하로 끝없이 대기하는 AI 터미널 화면입니다.
             </li>
             <li>
+              <Link href="/codex-cli">가짜 Codex 화면</Link>: 연결이 끊겨 재연결만 반복하는 AI 터미널 화면입니다.
+            </li>
+            <li>
               <Link href="/excel">가짜 엑셀 계산 중 화면</Link>: 분기 매출 보고서가 &lsquo;계산 중&rsquo;에서 끝나지 않는 엑셀 화면입니다.
             </li>
           </ul>

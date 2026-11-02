@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Asterisk,
   MicrosoftExcelLogo,
+  TerminalWindow,
   WindowsLogo,
 } from "@phosphor-icons/react/dist/ssr";
 
@@ -14,7 +15,7 @@ type Screen = {
   /** 소개 페이지 경로. 없으면 준비 중 */
   href?: string;
   /** 아이콘 배경 색 변형 */
-  tone?: "windows" | "claude" | "excel";
+  tone?: "windows" | "claude" | "codex" | "excel";
 };
 
 const screens: Screen[] = [
@@ -31,6 +32,13 @@ const screens: Screen[] = [
     icon: Asterisk,
     href: "/claude-code",
     tone: "claude",
+  },
+  {
+    name: "Codex",
+    desc: "코드를 고치던 Codex가 연결이 끊겨 재연결만 반복하는 터미널입니다. 재시도만 하다 하루가 갑니다.",
+    icon: TerminalWindow,
+    href: "/codex-cli",
+    tone: "codex",
   },
   {
     name: "Excel",

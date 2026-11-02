@@ -7,7 +7,7 @@ const footerLinks = [
   { href: "/privacy", label: "개인정보처리방침" },
 ];
 
-// 글이 있는 일반 페이지 공통 틀. 위장 화면(/win11update, /claude)은 이 그룹 밖에 두어 광고 스크립트가 붙지 않게 합니다.
+// 글이 있는 일반 페이지 공통 틀. 위장 화면(/win11update, /claude, /codex, /xlsx)은 이 그룹 밖에 두어 광고 스크립트가 붙지 않게 합니다.
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <main className="landing">
