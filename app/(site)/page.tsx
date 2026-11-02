@@ -3,10 +3,7 @@ import type { Icon } from "@phosphor-icons/react";
 import {
   ArrowUpRight,
   Asterisk,
-  Code,
   MicrosoftExcelLogo,
-  MicrosoftPowerpointLogo,
-  TerminalWindow,
   WindowsLogo,
 } from "@phosphor-icons/react/dist/ssr";
 
@@ -42,9 +39,6 @@ const screens: Screen[] = [
     href: "/excel",
     tone: "excel",
   },
-  { name: "Codex", desc: "재시도만 하다 하루가 가는 작업", icon: TerminalWindow },
-  { name: "VS Code", desc: "'응답 없음'에서 돌아오지 않는 에디터", icon: Code },
-  { name: "PowerPoint", desc: "저장하다 그대로 굳어 버린 발표 자료", icon: MicrosoftPowerpointLogo },
 ];
 
 export default function Landing() {
@@ -93,7 +87,8 @@ export default function Landing() {
       </ul>
 
       <p className="landing-footer reveal" style={{ animationDelay: "360ms" }}>
-        화면을 띄운 뒤 클릭하거나 F11을 누르면 전체 화면이 됩니다. 들켰을 때의 일은 각자 알아서.
+        모든 화면은 웃자고 만든 패러디이며, 컴퓨터에 아무것도 설치하거나 바꾸지 않습니다. 각 프로그램의 제작사와는
+        관계없습니다. 화면을 띄운 뒤 클릭하거나 F11을 누르면 전체 화면이 됩니다.
       </p>
     </>
   );

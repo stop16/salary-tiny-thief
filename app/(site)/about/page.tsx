@@ -51,10 +51,6 @@ export default function About() {
               <Link href="/excel">가짜 엑셀 계산 중 화면</Link>: 분기 매출 보고서가 &lsquo;계산 중&rsquo;에서 끝나지 않는 엑셀 화면입니다.
             </li>
           </ul>
-          <p>
-            Codex, VS Code, PowerPoint의 &lsquo;멈춘 순간&rsquo;도 준비하고 있습니다. 화면이 하나
-            완성될 때마다 사용법과 함께 이 사이트에 추가합니다.
-          </p>
         </section>
 
         <section>
