@@ -17,7 +17,6 @@ type Upcoming = {
 };
 
 const upcoming: Upcoming[] = [
-  { name: "Claude Code", desc: "과부하 메시지만 반복하는 터미널", icon: Asterisk },
   { name: "Codex", desc: "재시도만 하다 하루가 가는 작업", icon: TerminalWindow },
   { name: "VS Code", desc: "'응답 없음'에서 돌아오지 않는 에디터", icon: Code },
   { name: "Excel", desc: "계산 중에서 넘어가지 않는 시트", icon: MicrosoftExcelLogo },
@@ -41,6 +40,22 @@ export default function Landing() {
             <h2 className="feature-name">Windows 업데이트</h2>
             <p className="feature-desc">
               37%에서 멈춘 채 꿈쩍도 않는 업데이트 화면입니다. 모니터에 띄워 두면 한동안 아무도 말을 걸지 않습니다.
+            </p>
+          </div>
+          <span className="feature-cta">
+            화면 띄우기
+            <ArrowUpRight size={16} weight="bold" />
+          </span>
+        </Link>
+
+        <Link href="/claude-code" className="feature glass reveal" style={{ animationDelay: "120ms" }}>
+          <span className="feature-icon feature-icon-claude">
+            <Asterisk size={26} weight="bold" />
+          </span>
+          <div className="feature-body">
+            <h2 className="feature-name">Claude Code</h2>
+            <p className="feature-desc">
+              코드를 열심히 고치던 AI가 과부하에 걸려 끝없이 기다리는 터미널입니다. AI한테 일 맡겨 놨다고 하면 그만입니다.
             </p>
           </div>
           <span className="feature-cta">

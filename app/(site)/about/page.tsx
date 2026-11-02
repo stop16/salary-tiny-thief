@@ -44,9 +44,12 @@ export default function About() {
             <li>
               <Link href="/windows-update">가짜 윈도우 업데이트 화면</Link>: 37%에서 멈춘 Windows 11 업데이트 화면입니다.
             </li>
+            <li>
+              <Link href="/claude-code">가짜 Claude Code 화면</Link>: 코드를 고치다 과부하로 끝없이 대기하는 AI 터미널 화면입니다.
+            </li>
           </ul>
           <p>
-            Claude Code, Codex, VS Code, Excel, PowerPoint의 &lsquo;멈춘 순간&rsquo;도 준비하고 있습니다. 화면이 하나
+            Codex, VS Code, Excel, PowerPoint의 &lsquo;멈춘 순간&rsquo;도 준비하고 있습니다. 화면이 하나
             완성될 때마다 사용법과 함께 이 사이트에 추가합니다.
           </p>
         </section>
