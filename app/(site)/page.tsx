@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { posts } from "@/lib/posts";
+import { PostCard } from "./blog/post-card";
 import type { Icon } from "@phosphor-icons/react";
 import {
   ArrowUpRight,
@@ -93,6 +95,23 @@ export default function Landing() {
           );
         })}
       </ul>
+
+      <section className="home-posts reveal" style={{ animationDelay: "240ms" }} aria-labelledby="home-posts">
+        <div className="home-posts-head">
+          <h2 id="home-posts">블로그</h2>
+          <Link href="/blog">
+            전체 글 보기
+            <ArrowUpRight size={14} weight="bold" />
+          </Link>
+        </div>
+        <ul className="post-list">
+          {posts.slice(0, 4).map((post) => (
+            <li key={post.slug}>
+              <PostCard post={post} />
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <p className="landing-footer reveal" style={{ animationDelay: "360ms" }}>
         모든 화면은 웃자고 만든 패러디이며, 컴퓨터에 아무것도 설치하거나 바꾸지 않습니다. 각 프로그램의 제작사와는

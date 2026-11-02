@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SITE_NAME } from "@/lib/site";
 
 const footerLinks = [
+  { href: "/blog", label: "블로그" },
   { href: "/about", label: "소개" },
   { href: "/contact", label: "연락처" },
   { href: "/privacy", label: "개인정보처리방침" },

@@ -1,4 +1,5 @@
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, pages } from "@/lib/site";
+import { posts } from "@/lib/posts";
 
 export const dynamic = "force-static";
 
@@ -6,7 +7,16 @@ const escape = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export function GET() {
-  const items = pages
+  const entries = [
+    ...pages,
+    ...posts.map((post) => ({
+      path: `/blog/${post.slug}`,
+      title: post.title,
+      description: post.description,
+      published: post.published,
+    })),
+  ].sort((a, b) => b.published.localeCompare(a.published));
+  const items = entries
     .map(
       (page) => `    <item>
       <title>${escape(page.title)}</title>
