@@ -1,5 +1,6 @@
 export const SITE_URL = "https://www.salarytinythief.com";
 export const SITE_NAME = "월급 좀도둑";
+export const CONTACT_EMAIL = "whitelyjng1128@gmail.com";
 export const SITE_DESCRIPTION =
   "일하기 싫을 때 모니터에 띄워 두는 가짜 화면 모음. 멈춘 윈도우 업데이트처럼 일하는 척하기 좋은 화면을 설치 없이 브라우저에서 바로 띄우세요.";
 
