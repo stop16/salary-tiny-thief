@@ -87,7 +87,7 @@ export default function Landing() {
       </ul>
 
       <p className="landing-footer reveal" style={{ animationDelay: "360ms" }}>
-        화면을 띄운 뒤 F11을 누르면 전체 화면이 됩니다. 들켰을 때의 일은 각자 알아서.
+        화면을 띄운 뒤 클릭하거나 F11을 누르면 전체 화면이 됩니다. 들켰을 때의 일은 각자 알아서.
       </p>
     </>
   );

@@ -6,22 +6,31 @@ const DOT_COUNT = 5;
 
 export default function Home() {
   useEffect(() => {
-    // F11: 브라우저 기본 전체화면 대신 Fullscreen API로 전환/해제
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "F11") return;
-      event.preventDefault();
+    // 전체 화면 전환/해제: F11과 클릭 모두 Fullscreen API로 처리
+    const toggleFullscreen = () => {
       if (document.fullscreenElement) {
         document.exitFullscreen?.().catch(() => {});
       } else {
         document.documentElement.requestFullscreen?.({ navigationUI: "hide" }).catch(() => {});
       }
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "F11") return;
+      event.preventDefault();
+      toggleFullscreen();
+    };
+    // 왼쪽 클릭으로만 전환 (가운데·오른쪽 클릭은 무시)
+    const handleClick = (event: MouseEvent) => {
+      if (event.button === 0) toggleFullscreen();
+    };
     const blockContextMenu = (event: MouseEvent) => event.preventDefault();
 
     window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("click", handleClick);
     window.addEventListener("contextmenu", blockContextMenu);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("click", handleClick);
       window.removeEventListener("contextmenu", blockContextMenu);
     };
   }, []);
