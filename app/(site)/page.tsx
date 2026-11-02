@@ -17,7 +17,7 @@ type Screen = {
   /** 소개 페이지 경로. 없으면 준비 중 */
   href?: string;
   /** 아이콘 배경 색 변형 */
-  tone?: "windows" | "claude";
+  tone?: "windows" | "claude" | "excel";
 };
 
 const screens: Screen[] = [
@@ -35,9 +35,15 @@ const screens: Screen[] = [
     href: "/claude-code",
     tone: "claude",
   },
+  {
+    name: "Excel",
+    desc: "분기 매출 보고서가 '계산 중'에서 끝나지 않는 시트입니다. 보고서 돌려 놨다고 하면 다들 조용히 기다려 줍니다.",
+    icon: MicrosoftExcelLogo,
+    href: "/excel",
+    tone: "excel",
+  },
   { name: "Codex", desc: "재시도만 하다 하루가 가는 작업", icon: TerminalWindow },
   { name: "VS Code", desc: "'응답 없음'에서 돌아오지 않는 에디터", icon: Code },
-  { name: "Excel", desc: "계산 중에서 넘어가지 않는 시트", icon: MicrosoftExcelLogo },
   { name: "PowerPoint", desc: "저장하다 그대로 굳어 버린 발표 자료", icon: MicrosoftPowerpointLogo },
 ];
 
@@ -54,7 +60,7 @@ export default function Landing() {
           const body = (
             <>
               <span className={`feature-icon${tone ? ` feature-icon-${tone}` : ""}`}>
-                <ScreenIcon size={26} weight={tone === "windows" ? "fill" : "bold"} />
+                <ScreenIcon size={26} weight={tone === "windows" || tone === "excel" ? "fill" : "bold"} />
               </span>
               <div className="feature-body">
                 <h2 className="feature-name">{name}</h2>

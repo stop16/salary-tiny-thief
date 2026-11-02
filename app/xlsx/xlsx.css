@@ -1,0 +1,160 @@
+/* Excel 위장 화면 전용 스타일. 전역 CSS라 모든 규칙을 .xl-screen 아래로 한정합니다.
+   색상값은 한글판 Microsoft 365 실제 화면 캡처(2026)에서 추출했습니다. */
+/* 레이아웃: Microsoft 365 Windows 11 라이트 테마 창 하나를 화면에 꽉 채움.
+   녹색 타이틀바 → 푸른 회색 탭 줄 → 떠 있는 흰 리본 카드 → 수식줄 → 격자 → 시트탭 → 상태줄 */
+.xl-screen {
+    --chrome: #ebeef2;         /* 탭 줄·수식줄·창 바탕 */
+    --title: #107c41;          /* 타이틀바 */
+    --title-search: #cfe2d8;   /* 타이틀바 검색 상자 */
+    --card: #ffffff;           /* 리본 카드·셀 */
+    --card-edge: #e5e5e5;
+    --brand: #107c41;          /* 공유 버튼·선택 표시 */
+    --brand-sel: #107940;      /* 선택 머리글 글자·밑줄 */
+    --sep: #e0e0e0;            /* 리본 그룹 구분선 */
+    --gridline: #e1e1e1;
+    --hdr: #f0f0f0;            /* 행/열 머리글 */
+    --hdr-sel: #d2d2d2;        /* 선택된 머리글 */
+    --hdr-line: #dadada;
+    --ink: #242424;
+    --ink2: #424242;
+    --icon: #3b3b39;           /* 아이콘 외곽선 */
+    --icon-in: #797774;        /* 아이콘 안쪽 선 */
+    --muted: #616161;
+    --busy: #7a7a7a;
+    --acc1: #156082;           /* Office 2023 테마 강조 1 (표 머리글) */
+    --acc1-band: #dceaf3;
+    --ui: "Segoe UI Variable Text", "Segoe UI", "Malgun Gothic", "맑은 고딕", var(--font-fallback-kr), system-ui, sans-serif;
+    --cell: "Malgun Gothic", "맑은 고딕", var(--font-fallback-kr), "Apple SD Gothic Neo", sans-serif;
+    color-scheme: light;
+  }
+.xl-screen { margin: 0; background: var(--chrome); color: var(--ink); font: 12px/1.3 var(--ui); overflow: hidden; user-select: none; }
+.xl-screen svg { display: block; overflow: visible; }
+.xl-screen { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; min-width: 0; }
+/* ── 타이틀바 */
+.xl-screen .titlebar { flex: none; height: 48px; display: flex; align-items: center; background: var(--title); color: #fff; padding-left: 16px; }
+.xl-screen .tb-left { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; }
+.xl-screen .logo { flex: none; margin-right: 4px; }
+.xl-screen .autosave { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 13px; }
+.xl-screen .switch { width: 44px; height: 22px; box-sizing: border-box; border: 1px solid #fff; border-radius: 10px; position: relative; font-size: 11px; display: flex; align-items: center; justify-content: flex-end; padding-right: 5px; }
+.xl-screen .switch::before { content: ""; position: absolute; left: 4px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+.xl-screen .qat { display: flex; align-items: center; gap: 2px; }
+.xl-screen .qat svg { width: 20px; height: 20px; filter: brightness(0) invert(1); }
+.xl-screen .qat .car { width: 8px; height: 8px; margin-right: 6px; }
+.xl-screen .doc { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; font-size: 13px; padding-left: 8px; }
+.xl-screen .doc .name { overflow: hidden; text-overflow: ellipsis; }
+.xl-screen .doc svg { width: 10px; height: 10px; }
+.xl-screen .doc .shield { width: 16px; height: 16px; margin-left: 4px; }
+.xl-screen .tb-mid { flex: 0 1 370px; min-width: 0; padding-inline: 12px; }
+.xl-screen .search { height: 32px; box-sizing: border-box; border-radius: 6px; background: var(--title-search); border: 1px solid #e6f0ea; color: #3b5c48; display: flex; align-items: center; gap: 10px; padding-inline: 12px; font-size: 13px; }
+.xl-screen .search svg { width: 16px; height: 16px; }
+.xl-screen .tb-right { flex: 1 1 0; display: flex; align-items: center; justify-content: flex-end; height: 100%; }
+.xl-screen .avatar { width: 28px; height: 28px; border-radius: 50%; background: #c7e0f4; color: #0b3a5c; font-size: 11px; font-weight: 700; display: grid; place-items: center; margin-right: 18px; }
+.xl-screen .gem { width: 20px; height: 20px; margin-right: 20px; filter: brightness(0) invert(1); }
+.xl-screen .winbtn { width: 46px; height: 100%; display: grid; place-items: center; }
+.xl-screen .winbtn svg { width: 10px; height: 10px; stroke: #fff; fill: none; stroke-width: 1; }
+/* ── 탭 줄 */
+.xl-screen .tabsrow { flex: none; height: 36px; display: flex; align-items: center; padding-inline: 8px 12px; gap: 0; }
+.xl-screen .tab { position: relative; padding: 7px 8px 9px; white-space: nowrap; font-size: 14px; color: var(--ink2); }
+.xl-screen .tab.on { font-weight: 600; color: var(--ink); }
+.xl-screen .tab.on::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 2px; height: 3px; border-radius: 2px; background: var(--brand); }
+.xl-screen .tabs-spacer { flex: 1; }
+.xl-screen .pill { height: 28px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding-inline: 8px; margin-left: 8px; border-radius: 4px; border: 1px solid #d1d1d1; background: #fff; font-size: 13px; white-space: nowrap; }
+.xl-screen .pill svg { width: 16px; height: 16px; }
+.xl-screen .pill.share { background: var(--brand); border-color: var(--brand); color: #fff; }
+.xl-screen .pill .car { width: 8px; height: 8px; }
+.xl-screen .person { width: 20px; height: 20px; margin-left: 12px; }
+/* ── 리본 카드 */
+.xl-screen .ribbon {
+    flex: none; height: 104px; margin: 0 6px 6px; background: var(--card); border-radius: 8px;
+    box-shadow: 0 0 0 1px var(--card-edge), 0 1px 3px rgba(0,0,0,.08);
+    display: flex; align-items: stretch; padding: 4px 4px 0; overflow: hidden; position: relative;
+  }
+.xl-screen .g { flex: none; display: flex; flex-direction: column; padding-inline: 6px; position: relative; }
+.xl-screen .g + .g::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 6px; width: 1px; background: var(--sep); }
+.xl-screen .gb { flex: 1; display: flex; align-items: flex-start; gap: 2px; }
+.xl-screen .gl { position: relative; text-align: center; color: var(--ink2); font-size: 12px; padding-bottom: 5px; white-space: nowrap; }
+.xl-screen .gl .launch { position: absolute; right: -2px; bottom: 6px; width: 10px; height: 10px; }
+.xl-screen .btn-l { min-width: 44px; padding-inline: 3px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; line-height: 1.15; text-align: center; color: var(--ink); }
+.xl-screen .btn-l > svg { width: 32px; height: 32px; margin-top: 2px; }
+.xl-screen .btn-l .car { width: 8px; height: 8px; }
+.xl-screen .col { display: flex; flex-direction: column; gap: 2px; padding-top: 1px; }
+.xl-screen .r { display: flex; align-items: center; gap: 2px; height: 28px; }
+.xl-screen .b { height: 24px; min-width: 24px; display: flex; align-items: center; justify-content: center; gap: 3px; padding-inline: 2px; font-size: 12px; white-space: nowrap; color: var(--ink); }
+.xl-screen .b > svg { width: 20px; height: 20px; }
+.xl-screen .b .car { width: 8px; height: 8px; }
+.xl-screen .combo { height: 24px; box-sizing: border-box; border: 1px solid #d1d1d1; border-radius: 4px; display: flex; align-items: center; justify-content: space-between; padding-inline: 6px 5px; font-size: 13px; background: #fff; }
+.xl-screen .combo .car { width: 8px; height: 8px; }
+.xl-screen .b.on { background: #e0e0e0; box-shadow: inset 0 0 0 1px #9e9e9e; border-radius: 4px; }
+.xl-screen .vsep { width: 1px; height: 20px; background: var(--sep); margin-inline: 3px; }
+.xl-screen .ribbon-x { position: absolute; right: 10px; bottom: 8px; width: 12px; height: 12px; }
+/* ── 수식줄 */
+.xl-screen .fbar { flex: none; height: 28px; display: flex; align-items: center; gap: 4px; padding: 0 6px 6px; }
+.xl-screen .box { height: 26px; box-sizing: border-box; border: 1px solid #e0e0e0; border-radius: 4px; background: #fff; display: flex; align-items: center; }
+.xl-screen .namebox { width: 104px; justify-content: space-between; padding-inline: 8px 6px; font-family: var(--cell); font-size: 13px; }
+.xl-screen .namebox svg, .xl-screen .finput svg { width: 10px; height: 10px; flex: none; }
+.xl-screen .kebab { width: 12px; height: 14px; }
+.xl-screen .fxbox { gap: 12px; padding-inline: 8px 10px; }
+.xl-screen .fxbox svg { width: 16px; height: 16px; }
+.xl-screen .fx { font: italic 15px/1 "Cambria", "Times New Roman", serif; color: var(--ink2); }
+.xl-screen .finput { flex: 1; min-width: 0; padding-inline: 8px; font-family: var(--cell); font-size: 13px; }
+.xl-screen .finput span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* ── 격자 */
+.xl-screen .sheet-area { flex: 1; min-height: 0; display: flex; background: var(--card); }
+.xl-screen .grid-wrap { flex: 1; min-width: 0; overflow: hidden; cursor: progress; }
+.xl-screen table { border-collapse: collapse; table-layout: fixed; font: 14.5px/1 var(--cell); color: #000; }
+.xl-screen td { height: 20px; padding: 0 3px; border: 1px solid var(--gridline); white-space: nowrap; overflow: hidden; box-sizing: border-box; }
+.xl-screen th { height: 24px; padding: 0; background: var(--hdr); color: var(--ink); font: 400 14px/1 var(--ui); text-align: center; border: 1px solid var(--hdr-line); box-sizing: border-box; }
+.xl-screen tbody th { height: 20px; border-left: 0; }
+.xl-screen thead th { border-top: 0; }
+.xl-screen th.corner { position: relative; }
+.xl-screen th.corner::after { content: ""; position: absolute; right: 3px; bottom: 3px; border-left: 12px solid transparent; border-bottom: 12px solid #c8c8c8; }
+.xl-screen thead th.sel { background: var(--hdr-sel); color: var(--brand-sel); }
+.xl-screen tbody th.sel { background: var(--hdr-sel); color: var(--brand-sel); }
+.xl-screen td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.xl-screen td.busy { color: var(--busy); text-align: center; }
+.xl-screen td.title { font-size: 20px; font-weight: 700; overflow: visible; color: var(--acc1); }
+.xl-screen td.note { color: #595959; font-size: 13px; overflow: visible; }
+.xl-screen tr.head td { background: var(--acc1); color: #fff; font-weight: 700; text-align: center; border-color: var(--acc1); }
+/* 채우기 색이 있는 셀은 실제 Excel처럼 눈금선이 가려짐 */
+.xl-screen tr.band td { background: var(--acc1-band); border-color: var(--acc1-band); }
+.xl-screen tr.total td { font-weight: 700; border-top: 3px double var(--acc1); }
+.xl-screen td.active { position: relative; box-shadow: inset 0 0 0 2px var(--brand); }
+.xl-screen td.active::after { content: ""; position: absolute; right: 0; bottom: 0; width: 5px; height: 5px; background: var(--brand); outline: 1px solid #fff; }
+.xl-screen .neg { color: #c00000; }
+.xl-screen .vscroll { flex: none; width: 16px; background: var(--card); display: flex; flex-direction: column; align-items: center; padding-top: 6px; gap: 6px; }
+.xl-screen .vscroll .thumb { width: 4px; height: 70px; border-radius: 2px; background: #8a8a8a; }
+.xl-screen .tri-up { width: 0; height: 0; border: 4px solid transparent; border-top: 0; border-bottom: 5px solid #8a8a8a; }
+/* ── 시트탭 + 가로 스크롤 */
+.xl-screen .sheetbar { flex: none; height: 30px; display: flex; align-items: stretch; background: var(--chrome); border-top: 1px solid var(--hdr-line); }
+.xl-screen .nav { display: flex; align-items: center; gap: 4px; padding-inline: 10px 8px; }
+.xl-screen .nav svg { width: 12px; height: 12px; }
+.xl-screen .tabs { display: flex; align-items: stretch; min-width: 0; overflow: hidden; flex: 0 1 auto; }
+.xl-screen .stab { display: flex; align-items: center; padding-inline: 14px; white-space: nowrap; font-size: 13px; color: var(--ink2); position: relative; }
+.xl-screen .stab + .stab::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: #c8c8c8; }
+.xl-screen .stab.on { background: #fff; color: var(--brand-sel); font-weight: 600; margin-top: -1px; box-shadow: 1px 0 0 var(--hdr-line), -1px 0 0 var(--hdr-line); }
+.xl-screen .stab.on::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 2px; border-radius: 1px; background: var(--brand-sel); }
+.xl-screen .stab.on + .stab::before, .xl-screen .stab.on::before { display: none; }
+.xl-screen .add { display: grid; place-items: center; width: 36px; }
+.xl-screen .add svg { width: 16px; height: 16px; }
+.xl-screen .hdots { display: flex; align-items: center; padding-inline: 6px; }
+.xl-screen .hdots svg { width: 4px; height: 14px; }
+.xl-screen .hscroll { flex: 1; min-width: 40px; display: flex; align-items: center; padding-inline: 8px 20px; }
+.xl-screen .hscroll .thumb { width: 40%; height: 4px; border-radius: 2px; background: #8a8a8a; }
+/* ── 상태줄 */
+.xl-screen .status { flex: none; height: 26px; display: flex; align-items: center; gap: 20px; padding-inline: 12px 10px; color: var(--ink2); font-size: 12px; white-space: nowrap; overflow: hidden; }
+.xl-screen .status .acc { display: flex; align-items: center; gap: 5px; }
+.xl-screen .status .acc svg { width: 14px; height: 14px; }
+.xl-screen .status .spacer { flex: 1; }
+.xl-screen .calc { font-variant-numeric: tabular-nums; }
+.xl-screen .views { display: flex; align-items: center; gap: 2px; }
+.xl-screen .views span { width: 26px; height: 20px; display: grid; place-items: center; border-radius: 3px; }
+.xl-screen .views span.on { background: #e0e0e0; }
+.xl-screen .views svg { width: 14px; height: 14px; }
+.xl-screen .zoom { display: flex; align-items: center; gap: 8px; }
+.xl-screen .slider { width: 100px; height: 2px; background: #8a8a8a; position: relative; border-radius: 1px; }
+.xl-screen .slider::before { content: ""; position: absolute; left: 50%; top: -5px; width: 1px; height: 12px; background: #8a8a8a; }
+.xl-screen .slider::after { content: ""; position: absolute; left: calc(50% - 4px); top: -6px; width: 8px; height: 14px; border-radius: 4px; background: #616161; }
+@media (max-width: 820px) {
+.xl-screen .tb-mid, .xl-screen .autosave, .xl-screen .qat, .xl-screen .pill span, .xl-screen .tabs-extra, .xl-screen .gem { display: none; }
+.xl-screen .ribbon { display: none; }
+}
