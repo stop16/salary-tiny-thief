@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Asterisk } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, Asterisk } from "@phosphor-icons/react/dist/ssr";
+import Launcher from "./launcher";
 
 export const metadata: Metadata = {
   title: "가짜 Claude Code 화면 - AI한테 일 시키는 척 모니터에 띄워두기",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  "아래 '화면 띄우기' 버튼을 누릅니다.",
+  "아래에서 시나리오를 고르고 '화면 띄우기' 버튼을 누릅니다. 고르지 않으면 무작위로 나옵니다.",
   "F11을 눌러 전체 화면으로 바꿉니다. 주소창과 작업 표시줄이 사라집니다.",
   "그대로 두면 Claude Code가 파일을 읽고, 코드를 고치고, 테스트를 돌리다가 과부하에 걸려 하염없이 기다립니다.",
   "기다릴 시간이 없다면 → 키로 다음 장면, ← 키로 이전 장면으로 넘길 수 있습니다. 화면에는 아무 표시도 나지 않습니다.",
@@ -30,7 +31,7 @@ const faqs = [
   },
   {
     q: "어떤 작업을 하는 척하나요?",
-    a: "대시보드 버그 수정, 인증 마이그레이션, 레거시 결제 코드 리팩토링, 아키텍처 다이어그램 작성 중 하나가 띄울 때마다 무작위로 나옵니다. 특정 주제로 고정하려면 주소 끝에 ?topic=1부터 ?topic=4까지 붙이면 됩니다.",
+    a: "대시보드 버그 수정, 인증 마이그레이션, 레거시 결제 코드 리팩토링, 아키텍처 다이어그램 작성 중에서 고를 수 있습니다. '랜덤'으로 두면 띄울 때마다 무작위로 나옵니다.",
   },
   {
     q: "장면은 어떻게 넘기나요?",
@@ -69,38 +70,7 @@ export default function ClaudeCodeGuide() {
         </p>
       </header>
 
-      <section className="guide glass reveal" style={{ animationDelay: "120ms" }} aria-labelledby="guide-steps">
-        <h2 id="guide-steps" className="queue-title">사용 방법</h2>
-        <ol className="guide-steps">
-          {steps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-        <Link href="/claude" className="feature-cta guide-launch">
-          화면 띄우기
-          <ArrowUpRight size={16} weight="bold" />
-        </Link>
-      </section>
-
-      <section className="guide policy glass reveal" style={{ animationDelay: "160ms" }} aria-labelledby="guide-acts">
-        <h2 id="guide-acts" className="queue-title">화면은 이렇게 흘러갑니다</h2>
-        <dl className="faq">
-          {acts.map(({ name, desc }, i) => (
-            <div key={name} className="act-row">
-              <dt>
-                {i}막 · {name}
-              </dt>
-              <dd>{desc}</dd>
-              <dd className="act-launch-cell">
-                <Link href={`/claude?act=${i}`} className="act-launch" aria-label={`${i}막 ${name}부터 화면 띄우기`}>
-                  여기부터
-                  <ArrowUpRight size={14} weight="bold" />
-                </Link>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <Launcher steps={steps} acts={acts} />
 
       <section className="guide policy glass reveal" style={{ animationDelay: "200ms" }} aria-labelledby="guide-faq">
         <h2 id="guide-faq" className="queue-title">자주 묻는 질문</h2>

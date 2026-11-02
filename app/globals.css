@@ -190,6 +190,21 @@ body {
 .faq dt { font-weight: 600; color: var(--ink); }
 .faq dd { margin: 4px 0 0; }
 
+/* 시나리오 선택 칩 (라디오) */
+.topic-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; border: 0; }
+.topic-picker legend { padding: 0; margin-bottom: 10px; }
+.topic-chip { position: relative; cursor: pointer; }
+.topic-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.topic-chip span {
+  display: inline-block; padding: 7px 14px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; color: var(--ink-soft);
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+  transition: background .3s, color .3s, border-color .3s;
+}
+.topic-chip:hover span { background: rgba(255,255,255,.12); color: var(--ink); }
+.topic-chip input:checked + span { color: #0c0f15; background: var(--ink); border-color: var(--ink); }
+.topic-chip input:focus-visible + span { box-shadow: 0 0 0 2px var(--accent); }
+
 /* 막 목록: 설명 오른쪽에 '여기부터' 바로가기 */
 .act-row { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: center; }
 .act-row dt, .act-row dd:not(.act-launch-cell) { grid-column: 1; }
