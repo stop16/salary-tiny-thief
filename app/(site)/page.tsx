@@ -10,13 +10,31 @@ import {
   WindowsLogo,
 } from "@phosphor-icons/react/dist/ssr";
 
-type Upcoming = {
+type Screen = {
   name: string;
   desc: string;
   icon: Icon;
+  /** 소개 페이지 경로. 없으면 준비 중 */
+  href?: string;
+  /** 아이콘 배경 색 변형 */
+  tone?: "windows" | "claude";
 };
 
-const upcoming: Upcoming[] = [
+const screens: Screen[] = [
+  {
+    name: "Windows 업데이트",
+    desc: "37%에서 멈춘 채 꿈쩍도 않는 업데이트 화면입니다. 모니터에 띄워 두면 한동안 아무도 말을 걸지 않습니다.",
+    icon: WindowsLogo,
+    href: "/windows-update",
+    tone: "windows",
+  },
+  {
+    name: "Claude Code",
+    desc: "코드를 열심히 고치던 AI가 과부하에 걸려 끝없이 기다리는 터미널입니다. AI한테 일 맡겨 놨다고 하면 그만입니다.",
+    icon: Asterisk,
+    href: "/claude-code",
+    tone: "claude",
+  },
   { name: "Codex", desc: "재시도만 하다 하루가 가는 작업", icon: TerminalWindow },
   { name: "VS Code", desc: "'응답 없음'에서 돌아오지 않는 에디터", icon: Code },
   { name: "Excel", desc: "계산 중에서 넘어가지 않는 시트", icon: MicrosoftExcelLogo },
@@ -31,58 +49,44 @@ export default function Landing() {
         <p className="hero-subtitle">당신의 월급은 루팡이라 부르기엔 너무 적습니다...</p>
       </header>
 
-      <div className="board">
-        <Link href="/windows-update" className="feature glass reveal" style={{ animationDelay: "80ms" }}>
-          <span className="feature-icon">
-            <WindowsLogo size={26} weight="fill" />
-          </span>
-          <div className="feature-body">
-            <h2 className="feature-name">Windows 업데이트</h2>
-            <p className="feature-desc">
-              37%에서 멈춘 채 꿈쩍도 않는 업데이트 화면입니다. 모니터에 띄워 두면 한동안 아무도 말을 걸지 않습니다.
-            </p>
-          </div>
-          <span className="feature-cta">
-            화면 띄우기
-            <ArrowUpRight size={16} weight="bold" />
-          </span>
-        </Link>
-
-        <Link href="/claude-code" className="feature glass reveal" style={{ animationDelay: "120ms" }}>
-          <span className="feature-icon feature-icon-claude">
-            <Asterisk size={26} weight="bold" />
-          </span>
-          <div className="feature-body">
-            <h2 className="feature-name">Claude Code</h2>
-            <p className="feature-desc">
-              코드를 열심히 고치던 AI가 과부하에 걸려 끝없이 기다리는 터미널입니다. AI한테 일 맡겨 놨다고 하면 그만입니다.
-            </p>
-          </div>
-          <span className="feature-cta">
-            화면 띄우기
-            <ArrowUpRight size={16} weight="bold" />
-          </span>
-        </Link>
-
-        <section className="queue glass reveal" style={{ animationDelay: "160ms" }} aria-labelledby="queue-title">
-          <h2 id="queue-title" className="queue-title">준비 중인 화면</h2>
-          <ul className="queue-list">
-            {upcoming.map(({ name, desc, icon: ItemIcon }) => (
-              <li key={name} className="queue-item">
-                <span className="queue-icon">
-                  <ItemIcon size={18} weight="regular" />
+      <ul className="board">
+        {screens.map(({ name, desc, icon: ScreenIcon, href, tone }, i) => {
+          const body = (
+            <>
+              <span className={`feature-icon${tone ? ` feature-icon-${tone}` : ""}`}>
+                <ScreenIcon size={26} weight={tone === "windows" ? "fill" : "bold"} />
+              </span>
+              <div className="feature-body">
+                <h2 className="feature-name">{name}</h2>
+                <p className="feature-desc">{desc}</p>
+              </div>
+              {href ? (
+                <span className="feature-cta">
+                  화면 띄우기
+                  <ArrowUpRight size={16} weight="bold" />
                 </span>
-                <span>
-                  <span className="queue-name">{name}</span>
-                  <span className="queue-desc">{desc}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+              ) : (
+                <span className="feature-soon">준비 중</span>
+              )}
+            </>
+          );
+          return (
+            <li key={name} className="reveal" style={{ animationDelay: `${80 + i * 40}ms` }}>
+              {href ? (
+                <Link href={href} className="feature glass">
+                  {body}
+                </Link>
+              ) : (
+                <div className="feature feature-upcoming glass" aria-disabled="true">
+                  {body}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
 
-      <p className="landing-footer reveal" style={{ animationDelay: "240ms" }}>
+      <p className="landing-footer reveal" style={{ animationDelay: "360ms" }}>
         화면을 띄운 뒤 F11을 누르면 전체 화면이 됩니다. 들켰을 때의 일은 각자 알아서.
       </p>
     </>
