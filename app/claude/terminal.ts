@@ -299,7 +299,10 @@ export function createTerminal({ scroll, spinner, input }: Elements, { speed, to
   }
 
   return {
-    start: () => void run(0),
+    /** 지정한 막(0~4)부터 재생. 범위를 벗어나면 처음부터 */
+    start(act = 0) {
+      void run(Number.isInteger(act) && act >= 0 && act <= LAST_ACT ? act : 0);
+    },
     /** 다음(+1)·이전(-1) 막으로 이동 */
     step(dir: 1 | -1) {
       const target = Math.min(LAST_ACT, Math.max(0, curAct + dir));

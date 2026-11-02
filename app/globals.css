@@ -190,6 +190,20 @@ body {
 .faq dt { font-weight: 600; color: var(--ink); }
 .faq dd { margin: 4px 0 0; }
 
+/* 막 목록: 설명 오른쪽에 '여기부터' 바로가기 */
+.act-row { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: center; }
+.act-row dt, .act-row dd:not(.act-launch-cell) { grid-column: 1; }
+.act-launch-cell { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.act-launch {
+  display: inline-flex; align-items: center; gap: 4px; padding: 7px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; white-space: nowrap; text-decoration: none;
+  color: var(--ink); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+  transition: background .3s, gap .3s cubic-bezier(.16,1,.3,1);
+}
+.policy .act-launch { color: var(--ink); }
+.act-launch:hover, .act-launch:focus-visible { gap: 8px; background: rgba(255,255,255,.16); outline: none; }
+.act-launch:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+
 /* 연락처 */
 .contact-mail { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; }
 .policy .contact-topics { margin-top: 28px; }

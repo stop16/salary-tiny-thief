@@ -16,13 +16,13 @@ export default function ClaudeCodeScreen() {
     const input = inputRef.current;
     if (!scroll || !spinner || !input) return;
 
-    // ?topic=1~4로 주제 고정(없으면 랜덤), ?speed=10으로 배속 확인
+    // ?topic=1~4로 주제 고정(없으면 랜덤), ?act=0~4로 시작 막 지정, ?speed=10으로 배속 확인
     const params = new URLSearchParams(window.location.search);
     const terminal = createTerminal(
       { scroll, spinner, input },
       { topic: pickTopic(params.get("topic")), speed: Math.max(1, Number(params.get("speed")) || 1) },
     );
-    terminal.start();
+    terminal.start(Number(params.get("act") ?? 0));
 
     const handleKeyDown = (event: KeyboardEvent) => {
       // F11: 브라우저 기본 전체화면 대신 Fullscreen API로 전환/해제

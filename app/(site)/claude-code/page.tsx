@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     q: "장면은 어떻게 넘기나요?",
-    a: "→ 또는 ↓ 키는 다음 장면, ← 또는 ↑ 키는 이전 장면입니다. 넘긴 장면 앞의 출력은 한꺼번에 채워지고, 대기 시간도 그만큼 기다린 것처럼 맞춰집니다.",
+    a: "→ 또는 ↓ 키는 다음 장면, ← 또는 ↑ 키는 이전 장면입니다. 넘긴 장면 앞의 출력은 한꺼번에 채워지고, 대기 시간도 그만큼 기다린 것처럼 맞춰집니다. 위의 막 목록에서 '여기부터'를 누르면 처음부터 그 장면으로 띄울 수도 있습니다.",
   },
   {
     q: "전체 화면은 어떻게 끄나요?",
@@ -86,11 +86,17 @@ export default function ClaudeCodeGuide() {
         <h2 id="guide-acts" className="queue-title">화면은 이렇게 흘러갑니다</h2>
         <dl className="faq">
           {acts.map(({ name, desc }, i) => (
-            <div key={name}>
+            <div key={name} className="act-row">
               <dt>
                 {i}막 · {name}
               </dt>
               <dd>{desc}</dd>
+              <dd className="act-launch-cell">
+                <Link href={`/claude?act=${i}`} className="act-launch" aria-label={`${i}막 ${name}부터 화면 띄우기`}>
+                  여기부터
+                  <ArrowUpRight size={14} weight="bold" />
+                </Link>
+              </dd>
             </div>
           ))}
         </dl>
