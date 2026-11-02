@@ -4,12 +4,12 @@
  * 매 줄마다 React 상태를 바꾸면 몇 시간 켜 둘 때 낭비가 커서, 로그 영역은 DOM을 직접 다룹니다.
  * React는 빈 틀만 그리고, 이 모듈이 그 안을 채웁니다.
  */
-import { TOPICS, type ScenarioEvent, type Topic } from "./scenarios";
+import { LAST_ACT } from "@/lib/fake-screens/controls";
+import type { ScenarioEvent, Topic } from "@/lib/fake-screens/scenarios";
 
 type Elements = { scroll: HTMLElement; spinner: HTMLElement; input: HTMLElement };
 type Options = { speed: number; topic: Topic };
 
-const LAST_ACT = 4;
 const THINK: [number, number][] = [[0, 0], [3, 7], [12, 30], [10, 22]]; // 막별 이벤트 사이 스피너 시간(초)
 const TURN_OFFSET = [0, 0, 60, 540, 720]; // 막으로 건너뛰었을 때 경과 시간 보정(초)
 const TURN_TOKENS = [0, 0, 4200, 21800, 29400];
@@ -36,11 +36,6 @@ const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const pick = <T,>(arr: readonly T[]) => arr[Math.floor(Math.random() * arr.length)];
 const esc = (s: string | number) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-export function pickTopic(param: string | null): Topic {
-  const n = Number(param);
-  return n >= 1 && n <= TOPICS.length ? TOPICS[n - 1] : pick(TOPICS);
-}
 
 export function createTerminal({ scroll, spinner, input }: Elements, { speed, topic }: Options) {
   let gen = 0;

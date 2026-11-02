@@ -3,24 +3,22 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react";
-
-// 순서는 app/claude/scenarios.ts의 TOPICS와 같아야 합니다(?topic=1이 첫 번째).
-// 시나리오 데이터 전체를 소개 페이지 번들에 싣지 않으려고 이름만 따로 둡니다.
-const TOPIC_LABELS = ["대시보드 버그 수정", "인증 마이그레이션", "레거시 결제 리팩토링", "아키텍처 다이어그램 작성"];
+import { TOPIC_LABELS } from "@/lib/fake-screens/topic-labels";
 
 type Act = { name: string; desc: string };
 
-function screenHref(topic: number, act?: number) {
-  const params = new URLSearchParams();
-  if (topic > 0) params.set("topic", String(topic));
-  if (act) params.set("act", String(act));
-  const query = params.toString();
-  return query ? `/claude?${query}` : "/claude";
-}
-
-export default function Launcher({ steps, acts }: { steps: string[]; acts: Act[] }) {
+/** 시나리오·막을 고르는 위장 화면 소개 페이지 공용 패널 (사용 방법 + 막 목록) */
+export default function ScreenLauncher({ screenPath, steps, acts }: { screenPath: string; steps: string[]; acts: Act[] }) {
   // 0 = 랜덤, 1~4 = 시나리오 고정
   const [topic, setTopic] = useState(0);
+
+  const href = (act?: number) => {
+    const params = new URLSearchParams();
+    if (topic > 0) params.set("topic", String(topic));
+    if (act) params.set("act", String(act));
+    const query = params.toString();
+    return query ? `${screenPath}?${query}` : screenPath;
+  };
 
   return (
     <>
@@ -42,7 +40,7 @@ export default function Launcher({ steps, acts }: { steps: string[]; acts: Act[]
           ))}
         </fieldset>
 
-        <Link href={screenHref(topic)} className="feature-cta guide-launch">
+        <Link href={href()} className="feature-cta guide-launch">
           화면 띄우기
           <ArrowUpRight size={16} weight="bold" />
         </Link>
@@ -58,7 +56,7 @@ export default function Launcher({ steps, acts }: { steps: string[]; acts: Act[]
               </dt>
               <dd>{desc}</dd>
               <dd className="act-launch-cell">
-                <Link href={screenHref(topic, i)} className="act-launch" aria-label={`${i}막 ${name}부터 화면 띄우기`}>
+                <Link href={href(i)} className="act-launch" aria-label={`${i}막 ${name}부터 화면 띄우기`}>
                   여기부터
                   <ArrowUpRight size={14} weight="bold" />
                 </Link>

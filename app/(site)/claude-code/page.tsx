@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Asterisk } from "@phosphor-icons/react/dist/ssr";
-import Launcher from "./launcher";
+import ScreenLauncher from "../_components/screen-launcher";
 
 export const metadata: Metadata = {
   title: "가짜 Claude Code 화면 - AI한테 일 시키는 척 모니터에 띄워두기",
@@ -70,7 +70,7 @@ export default function ClaudeCodeGuide() {
         </p>
       </header>
 
-      <Launcher steps={steps} acts={acts} />
+      <ScreenLauncher screenPath="/claude" steps={steps} acts={acts} />
 
       <section className="guide policy glass reveal" style={{ animationDelay: "200ms" }} aria-labelledby="guide-faq">
         <h2 id="guide-faq" className="queue-title">자주 묻는 질문</h2>
