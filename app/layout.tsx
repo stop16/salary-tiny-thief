@@ -29,11 +29,22 @@ export const metadata: Metadata = {
       "naver-site-verification": "00d8b47d6488ca2192d054585578768c1cd3d3ba",
     },
   },
+  other: {
+    "google-adsense-account": "ca-pub-2542471886305263",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={`h-full ${notoSansKr.variable}`}>
+      <head>
+        {/* Google AdSense */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2542471886305263"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
