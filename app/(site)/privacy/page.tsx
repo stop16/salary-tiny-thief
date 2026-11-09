@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const EFFECTIVE_DATE = "2026년 11월 2일";
+const EFFECTIVE_DATE = "2026년 11월 9일";
 
 export default function PrivacyPolicy() {
   return (
@@ -32,6 +32,11 @@ export default function PrivacyPolicy() {
         <section>
           <h2>1. 수집하는 정보</h2>
           <p>사이트는 이름, 이메일, 전화번호 등 이용자를 식별할 수 있는 정보를 직접 수집하지 않습니다.</p>
+          <p>
+            <Link href="/salary-calculator">월급 좀도둑 계산기</Link>에 입력한 월급과 근무시간, 가짜 화면을 띄워 둔 시간
+            기록은 이용자의 브라우저 저장소(localStorage)에만 저장되며 사이트 서버로 전송되지 않습니다. 계산기의 &lsquo;기록
+            지우기&rsquo; 버튼이나 브라우저의 사이트 데이터 삭제로 언제든 지울 수 있습니다.
+          </p>
           <p>
             사이트에 접속하면 호스팅 서비스 제공업체인 Vercel의 서버에 IP 주소, 브라우저 종류, 접속 시각, 방문한 페이지 같은
             접속 기록이 남을 수 있습니다. 이 기록은 서비스 안정성 확보와 보안을 위해서만 쓰입니다.

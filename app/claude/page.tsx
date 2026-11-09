@@ -3,8 +3,12 @@
 import { useEffect, useRef } from "react";
 import { bindScreenControls, readScreenParams } from "@/lib/fake-screens/controls";
 import { createTerminal } from "./terminal";
+import { startStealTracker } from "@/lib/steal-log";
 
 export default function ClaudeCodeScreen() {
+  // 월급 좀도둑 계산기용 사용 시간 기록 (화면에는 아무 표시 없음)
+  useEffect(() => startStealTracker("claude"), []);
+
   const scrollRef = useRef<HTMLDivElement>(null);
   const spinnerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLSpanElement>(null);

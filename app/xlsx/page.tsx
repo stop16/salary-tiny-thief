@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Ribbon, RibbonTabs, SheetBar, TitleBar } from "./chrome";
 import { Icon, IconSprite } from "./icons";
 import { ACTIVE, COL_WIDTHS, COLS, FORMULA, ROW_COUNT, cellAt, doneRows, nextStep, rowClass } from "./sheet";
+import { startStealTracker } from "@/lib/steal-log";
 
 const ROW_NUMBERS = Array.from({ length: ROW_COUNT }, (_, i) => i + 1);
 const ROW_HEADER_WIDTH = 36;
@@ -11,6 +12,9 @@ const ROW_HEADER_WIDTH = 36;
 const TABLE_WIDTH = COL_WIDTHS.reduce((sum, w) => sum + w, ROW_HEADER_WIDTH);
 
 export default function ExcelScreen() {
+  // 월급 좀도둑 계산기용 사용 시간 기록 (화면에는 아무 표시 없음)
+  useEffect(() => startStealTracker("xlsx"), []);
+
   const [progress, setProgress] = useState(0);
 
   // 진행률: 들쭉날쭉 오르다 37%에서 한참 멈추고, 99%에 닿으면 처음부터 다시 계산

@@ -36,7 +36,8 @@ export function GuideExtras({ path }: { path: string }) {
     },
   ];
 
-  const others = pages.filter((p) => p.path !== path);
+  // 내부 링크는 위장 화면 소개 페이지끼리만. 계산기는 위의 기록 요약에서 이어집니다.
+  const others = pages.filter((p) => p.screen && p.path !== path);
 
   return (
     <>
@@ -46,7 +47,7 @@ export function GuideExtras({ path }: { path: string }) {
       />
       <section className="home-posts reveal" style={{ animationDelay: "180ms" }} aria-labelledby="other-screens">
         <div className="home-posts-head">
-          <h2 id="other-screens">다른 화면</h2>
+          <h2 id="other-screens">{page.screen ? "다른 화면" : "가짜 화면 띄우러 가기"}</h2>
           <Link href="/">
             전체 화면 보기
             <ArrowUpRight size={14} weight="bold" />

@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
+import { startStealTracker } from "@/lib/steal-log";
 
 const DOT_COUNT = 5;
 
 export default function Home() {
+  // 월급 좀도둑 계산기용 사용 시간 기록 (화면에는 아무 표시 없음)
+  useEffect(() => startStealTracker("win11update"), []);
+
   useEffect(() => {
     // 전체 화면 전환/해제: F11과 클릭 모두 Fullscreen API로 처리
     const toggleFullscreen = () => {

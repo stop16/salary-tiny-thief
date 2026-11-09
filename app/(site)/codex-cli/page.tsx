@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, TerminalWindow } from "@phosphor-icons/react/dist/ssr";
 import { GuideExtras } from "../_components/guide-extras";
+import { StealSummary } from "../_components/steal-summary";
 import ScreenLauncher from "../_components/screen-launcher";
 
 export const metadata: Metadata = {
@@ -49,7 +50,7 @@ const faqs = [
   },
   {
     q: "개인정보가 저장되나요?",
-    a: "화면은 아무것도 입력받거나 저장하지 않습니다. 사이트 전체의 쿠키와 광고에 관한 내용은 개인정보처리방침에 정리해 두었습니다.",
+    a: "화면은 아무것도 입력받지 않습니다. 월급 좀도둑 계산기를 위해 화면을 띄워 둔 시간만 이 브라우저에 기록하며, 서버로 보내지 않습니다. 사이트 전체의 쿠키와 광고에 관한 내용은 개인정보처리방침에 정리해 두었습니다.",
   },
 ];
 
@@ -73,6 +74,8 @@ export default function CodexGuide() {
       </header>
 
       <ScreenLauncher screenPath="/codex" steps={steps} acts={acts} />
+
+      <StealSummary screen="codex" />
 
       <section className="guide policy glass reveal" style={{ animationDelay: "200ms" }} aria-labelledby="guide-faq">
         <h2 id="guide-faq" className="queue-title">자주 묻는 질문</h2>
