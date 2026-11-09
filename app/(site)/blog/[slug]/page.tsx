@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
@@ -13,15 +13,24 @@ export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/blog/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
+  // openGraph를 새로 정의하면 상위의 대표 이미지·사이트 이름이 통째로 사라지므로 이어 받습니다.
+  const parentOg = (await parent).openGraph;
   return {
     title: post.title,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
+      siteName: SITE_NAME,
+      locale: "ko_KR",
+      images: parentOg?.images,
+      url: `/blog/${post.slug}`,
       title: post.title,
       description: post.description,
       publishedTime: post.published,
@@ -47,11 +56,21 @@ export default async function BlogPost({ params }: PageProps<"/blog/[slug]">) {
     inLanguage: "ko-KR",
   };
 
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE_NAME, item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "블로그", item: `${SITE_URL}/blog` },
+      { "@type": "ListItem", position: 3, name: post.title, item: `${SITE_URL}/blog/${post.slug}` },
+    ],
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumb]).replace(/</g, "\\u003c") }}
       />
 
       <Link href="/blog" className="guide-back reveal">

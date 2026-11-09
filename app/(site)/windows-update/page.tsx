@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, WindowsLogo } from "@phosphor-icons/react/dist/ssr";
+import { GuideExtras } from "../_components/guide-extras";
 
 export const metadata: Metadata = {
   title: "가짜 윈도우 업데이트 화면 - 일하는 척 모니터에 띄워두기",
   description:
     "37%에서 멈춘 Windows 11 업데이트 화면을 브라우저 전체 화면으로 띄웁니다. 일하기 싫을 때, 자리를 비울 때 설치 없이 바로 쓰는 가짜 업데이트 화면.",
+  alternates: { canonical: "/windows-update" },
 };
 
 const steps = [
@@ -84,6 +86,8 @@ export default function WindowsUpdateGuide() {
           ))}
         </dl>
       </section>
+
+      <GuideExtras path="/windows-update" />
 
       <p className="landing-footer reveal" style={{ animationDelay: "200ms" }}>
         화면을 띄우면 브라우저 탭 제목도 &lsquo;Windows 업데이트&rsquo;로 바뀝니다. 들켰을 때의 일은 각자 알아서.

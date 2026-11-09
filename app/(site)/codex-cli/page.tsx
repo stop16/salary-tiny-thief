@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, TerminalWindow } from "@phosphor-icons/react/dist/ssr";
+import { GuideExtras } from "../_components/guide-extras";
 import ScreenLauncher from "../_components/screen-launcher";
 
 export const metadata: Metadata = {
   title: "가짜 Codex 화면 - 재연결만 하다 하루가 가는 AI 터미널 띄워두기",
   description:
     "Codex CLI가 코드를 고치다 연결이 끊겨 재시도만 반복하는 터미널 화면을 브라우저 전체 화면으로 띄웁니다. 방향키로 장면을 넘길 수 있고, 설치 없이 바로 씁니다.",
+  alternates: { canonical: "/codex-cli" },
 };
 
 const steps = [
@@ -83,6 +85,8 @@ export default function CodexGuide() {
           ))}
         </dl>
       </section>
+
+      <GuideExtras path="/codex-cli" />
 
       <p className="landing-footer reveal" style={{ animationDelay: "240ms" }}>
         화면을 띄우면 브라우저 탭 제목도 &lsquo;codex&rsquo;로 바뀝니다. 들켰을 때의 일은 각자 알아서.

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, MicrosoftExcelLogo } from "@phosphor-icons/react/dist/ssr";
+import { GuideExtras } from "../_components/guide-extras";
 
 export const metadata: Metadata = {
   title: "가짜 엑셀 계산 중 화면 - 보고서 돌리는 척 모니터에 띄워두기",
   description:
     "분기 매출 보고서가 '계산 중'에서 끝나지 않는 엑셀 화면을 브라우저 전체 화면으로 띄웁니다. 진행률이 오르다 멈추고 다시 처음부터 계산합니다. 설치 없이 바로 씁니다.",
+  alternates: { canonical: "/excel" },
 };
 
 const steps = [
@@ -85,6 +87,8 @@ export default function ExcelGuide() {
           ))}
         </dl>
       </section>
+
+      <GuideExtras path="/excel" />
 
       <p className="landing-footer reveal" style={{ animationDelay: "200ms" }}>
         화면을 띄우면 브라우저 탭 제목도 보고서 파일 이름으로 바뀝니다. 들켰을 때의 일은 각자 알아서.

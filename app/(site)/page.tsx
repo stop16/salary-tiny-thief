@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { posts } from "@/lib/posts";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { PostCard } from "./blog/post-card";
 import type { Icon } from "@phosphor-icons/react";
 import {
@@ -9,6 +11,25 @@ import {
   TerminalWindow,
   WindowsLogo,
 } from "@phosphor-icons/react/dist/ssr";
+
+// 홈의 정식 주소. alternates를 덮어쓰므로 루트 레이아웃의 RSS 링크도 다시 넣습니다.
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": "/rss.xml" },
+  },
+};
+
+// 검색 결과에 사이트 이름이 제대로 뜨도록 WebSite 구조화 데이터를 넣습니다.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  alternateName: "salarytinythief",
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  inLanguage: "ko-KR",
+};
 
 type Screen = {
   name: string;
@@ -54,6 +75,10 @@ const screens: Screen[] = [
 export default function Landing() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <header className="hero reveal">
         <h1 className="hero-title">월급 좀도둑</h1>
         <p className="hero-subtitle">당신의 월급은 루팡이라 부르기엔 너무 적습니다...</p>
