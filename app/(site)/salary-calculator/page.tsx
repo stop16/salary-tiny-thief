@@ -61,13 +61,14 @@ export default function SalaryCalculatorPage() {
       />
       <header className="hero calc-header reveal" style={{ animationDelay: "40ms" }}>
         <p className="docno">
-          <span>영수증 발급처</span>
-          <span>세전 기준 어림값</span>
+          <span>비공식 급여 정산 시스템</span>
+          <span>세전 기준 실시간 과금</span>
         </p>
         <div>
           <h1 className="guide-title">월급 좀도둑 계산기</h1>
           <p className="hero-subtitle">
-            회사에 앉아 있는 1초마다 월급은 착실히 쌓입니다. 지금 이 순간에도요.
+            출근해서 숨만 쉬고 있어도 귀하의 급여 계좌는 매 초 착실히 증식하고 있습니다. 회사의 인건비 지출을 실시간
+            모니터링하세요.
           </p>
         </div>
       </header>

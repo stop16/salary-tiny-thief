@@ -66,13 +66,13 @@ export default function CodexGuide() {
     <>
       <header className="hero reveal" style={{ animationDelay: "40ms" }}>
         <p className="docno">
-          <span>번호표 03</span>
-          <span>위장 화면 사용 안내</span>
+          <span>솔루션 03</span>
+          <span>네트워크 핑계 매뉴얼</span>
         </p>
         <h1 className="guide-title">가짜 Codex 화면</h1>
         <p className="hero-subtitle">
-          &lsquo;지금 Codex가 돌리는 중이라서요&rsquo;라는 말이 통하는 화면입니다. 코드를 고치던 Codex가 연결이 끊겨
-          재연결만 반복하다 끝없이 기다립니다. 설치도, 회원가입도 필요 없습니다.
+          &ldquo;사내 와이파이가 또 불안정하네요&rdquo; 한마디로 오후를 통째로 방어하세요. 중요한 패치를 적용하다 연결이
+          끊겨 재연결만 하염없이 시도하는 비운의 개발자 연출 패키지입니다.
         </p>
       </header>
 

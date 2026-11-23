@@ -12,16 +12,16 @@ export function NotFoundBody() {
     <>
       <header className="hero">
         <p className="docno">
-          <span>문서번호 404</span>
-          <span>처리 상태 퇴근</span>
+          <span>오류 코드 404</span>
+          <span>처리 상태 · 조기 퇴근</span>
         </p>
-        <h1 className="guide-title">이 페이지는 퇴근했습니다</h1>
+        <h1 className="guide-title">요청하신 페이지는 비동기 퇴근했습니다</h1>
         <p className="hero-subtitle">
-          찾으시는 페이지는 먼저 퇴근했거나, 애초에 출근한 적이 없습니다. 위장 화면과 달리 이 멈춤은 진짜이니 주소를
-          다시 확인하시거나 아래에서 갈 곳을 고르세요.
+          해당 페이지는 워라밸 혁신 정책에 따라 이미 퇴근했거나, 처음부터 출근한 적이 없습니다. 저희 위장 화면과 달리
+          이 404 오류는 진짜 멈춤이니, 주소를 다시 확인하거나 아래 대체 솔루션을 실행하세요.
         </p>
         <Link href="/" className="more-link">
-          첫 화면으로 돌아가기 →
+          본사 로비로 복귀 →
         </Link>
       </header>
 

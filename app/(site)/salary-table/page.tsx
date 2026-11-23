@@ -131,15 +131,15 @@ export default function SalaryTablePage() {
       />
       <header className="hero calc-header">
         <p className="docno">
-          <span>문서번호 좀도둑-{RATE_YEAR}-단가</span>
-          <span>{RATE_YEAR}년 요율 적용</span>
-          <span>대외비 아님</span>
+          <span>인건비 공시 자료 #{RATE_YEAR}</span>
+          <span>{RATE_YEAR}년 요율 기준</span>
+          <span>전사 공개 금지 권장</span>
         </p>
         <div>
           <h1 className="guide-title">연봉별 좀도둑 단가표</h1>
           <p className="hero-subtitle">
-            연봉이 얼마면 한 달에 실제로 얼마가 들어오는지, 그리고 화장실에 다녀오는 10분이 얼마짜리인지 표 하나로
-            정리했습니다. 왼쪽 네 칸은 진지한 숫자, 오른쪽 네 칸은 진지하게 계산한 농담입니다.
+            연봉 구간별 실수령액과 함께, 귀하가 사내 화장실과 회의실에서 창출하는 시간당 부가가치를 정밀 산출한 공식
+            단가표입니다. 왼쪽은 회계팀의 현실, 오른쪽은 직장인의 권리입니다.
           </p>
         </div>
       </header>

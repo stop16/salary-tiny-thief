@@ -108,10 +108,10 @@ export function PayslipCard({ slip, ms }: { slip: Payslip; ms: number }) {
         </tbody>
       </table>
 
-      <p className="calc-slip-net-label">실수령 루팡액</p>
+      <p className="calc-slip-net-label">실수령 비공식 수익</p>
       <p className="calc-slip-net">{preciseWon(slip.net)}</p>
       <p className="calc-note">
-        회사는 당신의 루팡을 위해 4대 보험료 {preciseWon(slip.employerExtra)}을 몰래 더 냈습니다. 고마운 회사입니다.
+        회사는 당신의 품격 있는 딴짓을 지원하기 위해 사업주 부담 4대 보험료 {preciseWon(slip.employerExtra)}을 추가 집행했습니다. 박수를 보냅니다.
       </p>
     </article>
   );

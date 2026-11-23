@@ -59,13 +59,13 @@ export default function ExcelGuide() {
     <>
       <header className="hero reveal" style={{ animationDelay: "40ms" }}>
         <p className="docno">
-          <span>번호표 04</span>
-          <span>위장 화면 사용 안내</span>
+          <span>솔루션 04</span>
+          <span>무한 연산 연출 매뉴얼</span>
         </p>
         <h1 className="guide-title">가짜 엑셀 계산 중 화면</h1>
         <p className="hero-subtitle">
-          &ldquo;보고서 돌려 놨어요&rdquo; 한마디면 충분합니다. 분기 매출 보고서가 &lsquo;계산 중&rsquo;에서 끝나지 않는
-          엑셀 화면입니다. 설치도, 회원가입도 필요 없습니다.
+          &ldquo;매크로가 아직 돌고 있어서요.&rdquo; 104만 행의 분기 매출 보고서가 99%에서 다시 0%로 초기화되는 기적의
+          무한 루프를 통해, 누구도 건드릴 수 없는 바쁜 직장인의 아우라를 제공합니다.
         </p>
       </header>
 

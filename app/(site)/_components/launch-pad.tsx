@@ -16,19 +16,19 @@ export function LaunchPad({ quickLaunch = false, exclude }: { quickLaunch?: bool
           <li key={screen.id} className="launch-item">
             <Link href={path} className="launch">
               <span className="launch-no">
-                번호표
+                모듈
                 <b>{String(i + 1).padStart(2, "0")}</b>
               </span>
               <span className="launch-name">{screen.name}</span>
               <span className="launch-desc">{screen.tagline}</span>
               <span className="launch-foot">
                 <span className="launch-state">{screen.status}</span>
-                <span className="launch-go">{quickLaunch ? "안내 및 띄우기" : "사용법 보기"}</span>
+                <span className="launch-go">{quickLaunch ? "도입 안내 및 실행" : "매뉴얼 열람"}</span>
               </span>
             </Link>
             {quickLaunch && (
               <Link href={`/${screen.id}`} className="launch-help" rel="nofollow">
-                바로 띄우기 →
+                즉시 배포 →
               </Link>
             )}
           </li>
