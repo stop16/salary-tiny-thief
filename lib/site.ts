@@ -6,7 +6,7 @@ export const CONTACT_EMAIL = "whitelyjng1128@gmail.com";
 export const SITE_DESCRIPTION =
   "일하기 싫을 때 모니터에 띄워 두는 가짜 화면 모음. 멈춘 윈도우 업데이트처럼 일하는 척하기 좋은 화면을 설치 없이 브라우저에서 바로 띄우세요.";
 
-// 사이트맵과 RSS에 노출할 페이지. 위장 화면(/win11update, /claude, /codex, /xlsx)은 noindex라 넣지 않습니다.
+// 사이트맵과 RSS에 노출할 페이지. 위장 화면(/win11update, /claude, /codex, /xlsx, /macosupdate)은 noindex라 넣지 않습니다.
 /** 홈 화면 목록에 쓰는 위장 화면 정보. 아이콘은 app/(site)/_components/screen-icon.tsx에 있습니다. */
 /** status는 홈 대장의 상태 칸에 들어가는 짧은 말입니다. */
 type ScreenInfo = { id: ScreenId; name: string; tagline: string; status: string };
@@ -53,6 +53,14 @@ export const pages: Page[] = [
     description:
       "분기 매출 보고서가 '계산 중'에서 끝나지 않는 엑셀 화면을 브라우저 전체 화면으로 띄웁니다. 진행률이 오르다 멈추고 다시 처음부터 계산합니다. 설치 없이 바로 씁니다.",
     published: "2026-11-02",
+  },
+  {
+    path: "/macos-update",
+    screen: { id: "macosupdate", name: "macOS 업데이트", tagline: "끝에 닿을 듯 닿지 않는 진행 막대", status: "거의 다 됨" },
+    title: "가짜 맥 업데이트 화면 - 일하는 척 맥북에 띄워두기",
+    description:
+      "검은 화면에 로고와 진행 막대만 있는 macOS 업데이트 설치 화면을 브라우저 전체 화면으로 띄웁니다. 막대는 천천히 차오르다 끝 바로 앞에서 멈춥니다. 설치 없이 바로 씁니다.",
+    published: "2026-11-23",
   },
   {
     path: "/salary-calculator",

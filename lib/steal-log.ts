@@ -4,7 +4,7 @@
  */
 
 /** 위장 화면 ID. 화면 정보(이름과 소개 페이지)는 lib/site.ts의 pages에 있습니다. */
-export type ScreenId = "win11update" | "claude" | "codex" | "xlsx";
+export type ScreenId = "win11update" | "claude" | "codex" | "xlsx" | "macosupdate";
 
 /** 근로기준법 주 40시간 기준 월 소정근로시간(유급 주휴 포함) */
 export const DEFAULT_MONTHLY_HOURS = 209;
