@@ -50,13 +50,13 @@ export default function MacosUpdateGuide() {
     <>
       <header className="hero reveal" style={{ animationDelay: "40ms" }}>
         <p className="docno">
-          <span>번호표 05</span>
-          <span>위장 화면 사용 안내</span>
+          <span>솔루션 05</span>
+          <span>감성적 지연 매뉴얼</span>
         </p>
         <h1 className="guide-title">가짜 맥 업데이트 화면</h1>
         <p className="hero-subtitle">
-          맥북에 띄워 두는 macOS 업데이트 설치 화면입니다. 진행 막대는 천천히 차오르다 끝 바로 앞에서 멈춥니다. 설치도,
-          회원가입도 필요 없습니다.
+          텍스트 한 줄 없이 우아하게 일을 미루는 미니멀리즘의 정점. 진행 막대가 88% 부근에서 품격 있게 멈춰 서는
+          macOS 업데이트 설치 화면을 무설치로 배포합니다.
         </p>
       </header>
 

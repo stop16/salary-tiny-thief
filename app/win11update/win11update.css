@@ -1,6 +1,9 @@
 /* Windows 11 업데이트 화면 전용 스타일 */
+body:has(.update-screen) {
+  background: #000;
+}
+
 .update-screen {
-  --update-blue: #0063b1;
   position: fixed;
   inset: 0;
   z-index: 50;
@@ -8,42 +11,97 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: var(--update-blue);
+  background: #000;
   color: #fff;
-  /* Windows 11: Segoe UI Variable + 맑은 고딕(Semilight). 그 외 환경은 Noto Sans KR로 대체 */
-  font-family: "Segoe UI Variable Text", "Segoe UI", "Malgun Gothic", "맑은 고딕", var(--font-fallback-kr), sans-serif;
-  font-weight: 300;
+  font-variant-numeric: tabular-nums;
   text-align: center;
   cursor: none;
   user-select: none;
-  -webkit-font-smoothing: subpixel-antialiased;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* 크기는 실제 화면처럼 해상도(높이)에 비례: 1080p 기준 글자 약 22px */
-.update-text { margin-top: 5.2vh; font-size: max(15px, 2.05vh); line-height: 1.45; letter-spacing: 0; }
-.update-text p { margin: 0; }
+.update-screen-ko {
+  font-family: "Malgun Gothic", "맑은 고딕", "Segoe UI Variable Text", "Segoe UI", var(--font-fallback-kr), sans-serif;
+  font-weight: 400;
+}
+
+.update-screen-en {
+  font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+}
+
+.update-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.update-screen-en .update-center {
+  transform: translateY(-2.5vh);
+}
 
 /* Windows 로딩 점 스피너 */
-.spinner { position: relative; width: max(40px, 6.1vh); height: max(40px, 6.1vh); }
-.spinner-dot { position: absolute; inset: 0; opacity: 0; transform: rotate(225deg); animation: orbit 5.5s infinite; }
+.spinner {
+  position: relative;
+  width: clamp(46px, 6.0vh, 72px);
+  height: clamp(46px, 6.0vh, 72px);
+}
+
+.spinner-dot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: rotate(180deg);
+  will-change: transform, opacity;
+  animation: win11-dot-orbit 4s infinite;
+}
+
 .spinner-dot::after {
   content: "";
   position: absolute;
   top: 0;
   left: 50%;
-  width: 11%;
-  height: 11%;
+  width: 11.2%;
+  height: 11.2%;
   transform: translateX(-50%);
   border-radius: 50%;
   background: #fff;
 }
-@keyframes orbit {
-  0%   { transform: rotate(225deg); opacity: 1; animation-timing-function: ease-out; }
-  7%   { transform: rotate(345deg); animation-timing-function: linear; }
-  30%  { transform: rotate(455deg); animation-timing-function: ease-in-out; }
-  39%  { transform: rotate(690deg); animation-timing-function: linear; }
-  70%  { transform: rotate(815deg); opacity: 1; animation-timing-function: ease-out; }
-  75%  { transform: rotate(945deg); animation-timing-function: ease-out; }
-  76%  { transform: rotate(945deg); opacity: 0; }
-  100% { transform: rotate(945deg); opacity: 0; }
+
+@keyframes win11-dot-orbit {
+  0%     { transform: rotate(180deg); opacity: 0; animation-timing-function: ease-out; }
+  0.5%   { opacity: 1; }
+  12%    { transform: rotate(315deg); opacity: 1; animation-timing-function: linear; }
+  37%    { transform: rotate(430deg); animation-timing-function: ease-in-out; }
+  51%    { transform: rotate(675deg); animation-timing-function: linear; }
+  76%    { transform: rotate(790deg); opacity: 1; animation-timing-function: ease-in; }
+  85.5%  { transform: rotate(900deg); opacity: 1; }
+  86%    { transform: rotate(900deg); opacity: 0; }
+  100%   { transform: rotate(900deg); opacity: 0; }
+}
+
+.update-text {
+  margin-top: clamp(16px, 2.3vh, 30px);
+  font-size: clamp(17px, 2.35vh, 27px);
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+}
+
+.update-screen-en .update-text {
+  letter-spacing: 0;
+}
+
+.update-text p {
+  margin: 0;
+}
+
+.update-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: clamp(24px, 4.2vh, 50px);
+  margin: 0;
+  font-size: clamp(16px, 2.25vh, 26px);
+  line-height: 1.42;
+  letter-spacing: -0.01em;
 }

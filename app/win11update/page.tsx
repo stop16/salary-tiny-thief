@@ -1,13 +1,35 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { startStealTracker } from "@/lib/steal-log";
 
-const DOT_COUNT = 5;
+type Locale = "ko" | "en";
+
+const DOT_COUNT = 6;
+const subscribeNoop = () => () => {};
+const getServerLocale = (): Locale => "ko";
+
+function getClientLocale(): Locale {
+  const param = new URLSearchParams(window.location.search).get("lang")?.toLowerCase();
+  if (param === "ko" || param === "en") return param;
+  const primary = (navigator.languages?.[0] ?? navigator.language ?? "").toLowerCase();
+  return primary.startsWith("ko") ? "ko" : "en";
+}
 
 export default function Home() {
+  const locale = useSyncExternalStore(subscribeNoop, getClientLocale, getServerLocale);
+
   // 월급 좀도둑 계산기용 사용 시간 기록 (화면에는 아무 표시 없음)
   useEffect(() => startStealTracker("win11update"), []);
+
+  useEffect(() => {
+    const nextTitle = locale === "ko" ? "Windows 업데이트" : "Windows Update";
+    document.title = nextTitle;
+    const id = requestAnimationFrame(() => {
+      document.title = nextTitle;
+    });
+    return () => cancelAnimationFrame(id);
+  }, [locale]);
 
   useEffect(() => {
     // 전체 화면 전환/해제: F11과 클릭 모두 Fullscreen API로 처리
@@ -40,17 +62,39 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="update-screen">
-      <div className="spinner" role="progressbar" aria-valuenow={37} aria-valuemin={0} aria-valuemax={100}>
-        {Array.from({ length: DOT_COUNT }, (_, index) => (
-          <span className="spinner-dot" key={index} style={{ animationDelay: `${index * 0.24}s` }} />
-        ))}
+    <main className={`update-screen update-screen-${locale}`} lang={locale}>
+      <div className="update-center">
+        <div
+          className="spinner"
+          role="progressbar"
+          aria-valuenow={37}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label={locale === "ko" ? "업데이트 작업 중" : "Updates are underway"}
+        >
+          {Array.from({ length: DOT_COUNT }, (_, index) => (
+            <span
+              className="spinner-dot"
+              key={index}
+              style={{ animationDelay: `${(-1.45 + index * 0.17).toFixed(2)}s` }}
+            />
+          ))}
+        </div>
+        <div className="update-text">
+          {locale === "ko" ? (
+            <>
+              <p>업데이트 작업 중 37%</p>
+              <p>PC를 끄지 마세요. 이 작업은 시간이 걸립니다.</p>
+            </>
+          ) : (
+            <>
+              <p>You&apos;re 37% there.</p>
+              <p>Please keep your computer on.</p>
+            </>
+          )}
+        </div>
       </div>
-      <div className="update-text">
-        <p>업데이트 작업 중</p>
-        <p>37%</p>
-        <p>컴퓨터를 계속 켜 두세요.</p>
-      </div>
+      {locale === "ko" && <p className="update-footer">PC가 여러 번 다시 시작됩니다.</p>}
     </main>
   );
 }

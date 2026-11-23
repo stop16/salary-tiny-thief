@@ -56,7 +56,7 @@ export const pages: Page[] = [
   },
   {
     path: "/macos-update",
-    screen: { id: "macosupdate", name: "macOS 업데이트", tagline: "끝에 닿을 듯 닿지 않는 진행 막대", status: "거의 다 됨" },
+    screen: { id: "macosupdate", name: "macOS 업데이트", tagline: "도달할 듯 절대 도달하지 않는 품격 있는 진행 막대", status: "거의 다 됨 (영원히)" },
     title: "가짜 맥 업데이트 화면 - 일하는 척 맥북에 띄워두기",
     description:
       "검은 화면에 로고와 진행 막대만 있는 macOS 업데이트 설치 화면을 브라우저 전체 화면으로 띄웁니다. 막대는 천천히 차오르다 끝 바로 앞에서 멈춥니다. 설치 없이 바로 씁니다.",
