@@ -29,7 +29,7 @@
 .cx-scroll { flex-shrink: 0; }
 .cx-line { white-space: pre-wrap; word-break: break-all; min-height: 1.5em; }
 
-/* 헤더 박스 · 시작 안내 */
+/* 헤더 박스, 시작 안내 */
 .cx-header {
   width: fit-content; min-width: 54ch; margin: .4em 0 1em;
   padding: .2em 1.2ch; border: 1px solid var(--cx-faint); border-radius: 6px;
@@ -37,7 +37,7 @@
 .cx-intro { margin-bottom: 1.2em; color: var(--cx-dim); }
 .cx-header div, .cx-intro div { white-space: pre; }
 
-/* 색·서식 */
+/* 색, 서식 */
 .cx-fg { color: var(--cx-fg); }
 .cx-dim { color: var(--cx-dim); }
 .cx-faint { color: var(--cx-faint); }
@@ -73,7 +73,7 @@
 }
 @keyframes cx-shimmer { from { background-position: 100% 0; } to { background-position: -50% 0; } }
 
-/* 입력창 · 하단 줄 */
+/* 입력창, 하단 줄 */
 .cx-composer { margin-top: .4em; padding: .7em 1.2ch; background: var(--cx-composer); }
 .cx-composer .cx-chev { font-weight: 700; }
 .cx-placeholder { color: var(--cx-faint); }

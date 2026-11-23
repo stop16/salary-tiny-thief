@@ -52,7 +52,7 @@
 .cc-welcome-right h3 { margin: 0; font: inherit; color: var(--cc-accent); }
 .cc-row { display: grid; grid-template-columns: 9ch 1fr; }
 
-/* 색·서식 */
+/* 색, 서식 */
 .cc-fg { color: var(--cc-fg); }
 .cc-dim { color: var(--cc-dim); }
 .cc-faint { color: var(--cc-faint); }
@@ -71,7 +71,7 @@
 .cc-del { color: var(--cc-red); background: rgba(255, 107, 128, .1); }
 .cc-done { color: var(--cc-dim); text-decoration: line-through; }
 
-/* 스피너 · 입력창 */
+/* 스피너, 입력창 */
 .cc-spinner { min-height: 3.1em; margin-top: .4em; }
 .cc-prompt { margin-top: .3em; padding: .35em 0; border-top: 1px solid var(--cc-rule); border-bottom: 1px solid var(--cc-rule); }
 .cc-placeholder { color: var(--cc-faint); }

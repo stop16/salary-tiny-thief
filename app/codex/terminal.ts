@@ -204,7 +204,7 @@ export function createTerminal({ scroll, status, input, footer }: Elements, { sp
         break;
       }
       default:
-        return; // idle · retry · stall은 즉시 그릴 내용이 없음
+        return; // idle, retry, stall은 즉시 그릴 내용이 없음
     }
     blank();
     context = Math.max(6, context - rand(1.2, 2.2)); // 처음부터 재생해도 종막쯤 40% 안팎이 되게
@@ -317,7 +317,7 @@ export function createTerminal({ scroll, status, input, footer }: Elements, { sp
 
   return {
     start: (act: number) => void run(act),
-    /** 다음(+1)·이전(-1) 막으로 이동 */
+    /** 다음(+1), 이전(-1) 막으로 이동 */
     step(dir: 1 | -1) {
       const target = Math.min(LAST_ACT, Math.max(0, curAct + dir));
       if (target !== curAct) void run(target);

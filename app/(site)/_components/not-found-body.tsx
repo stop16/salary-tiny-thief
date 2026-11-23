@@ -13,7 +13,7 @@ export function NotFoundBody() {
       <header className="hero">
         <p className="docno">
           <span>오류 코드 404</span>
-          <span>처리 상태 · 조기 퇴근</span>
+          <span>처리 상태: 조기 퇴근</span>
         </p>
         <h1 className="guide-title">요청하신 페이지는 비동기 퇴근했습니다</h1>
         <p className="hero-subtitle">

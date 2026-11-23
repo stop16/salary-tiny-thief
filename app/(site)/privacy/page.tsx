@@ -4,7 +4,7 @@ import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "개인정보처리방침",
-  description: `${SITE_NAME}이 수집하는 정보와 쿠키, Google AdSense 광고에 관한 개인정보처리방침입니다.`,
+  description: `${SITE_NAME}이 수집하는 정보와 쿠키, Google AdSense 광고, Google Analytics 방문 통계에 관한 개인정보처리방침입니다.`,
   alternates: { canonical: "/privacy" },
 };
 
@@ -38,6 +38,16 @@ export default function PrivacyPolicy() {
           <p>
             사이트에 접속하면 호스팅 서비스 제공업체인 Vercel의 서버에 IP 주소, 브라우저 종류, 접속 시각, 방문한 페이지 같은
             접속 기록이 남을 수 있습니다. 이 기록은 서비스 안정성 확보와 보안을 위해서만 쓰입니다.
+          </p>
+          <p>
+            사이트는 방문 통계를 내기 위해 Google Analytics를 사용합니다. Google Analytics는 쿠키를 이용해 방문한 페이지,
+            머문 시간, 유입 경로, 기기와 브라우저 종류, 대략적인 접속 지역을 수집하며, 이름이나 연락처처럼 이용자를 직접
+            식별하는 정보는 수집하지 않습니다. 이 통계는 어떤 페이지가 읽히는지 파악해 사이트를 고치는 데에만 씁니다.
+            가짜 화면에는 측정 코드를 넣지 않았습니다. 수집을 원하지 않으면{" "}
+            <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">
+              Google Analytics 차단 브라우저 부가 기능
+            </a>
+            을 설치하거나 브라우저에서 쿠키 저장을 막으면 됩니다.
           </p>
         </section>
 
@@ -83,7 +93,7 @@ export default function PrivacyPolicy() {
           <h2>3. 정보의 보관과 제3자 제공</h2>
           <p>
             사이트는 이용자의 개인정보를 따로 저장하거나 판매하지 않으며, 법령에 따른 요청이 있는 경우를 빼고는 제3자에게
-            제공하지 않습니다. 광고 쿠키로 처리되는 정보는 Google 등 해당 업체의 정책에 따라 관리됩니다.
+            제공하지 않습니다. 광고와 방문 통계 쿠키로 처리되는 정보는 Google 등 해당 업체의 정책에 따라 관리됩니다.
           </p>
         </section>
 

@@ -47,7 +47,7 @@ export default function ExcelScreen() {
       event.preventDefault();
       toggleFullscreen();
     };
-    // 왼쪽 클릭으로만 전환 (가운데·오른쪽 클릭은 무시)
+    // 왼쪽 클릭으로만 전환 (가운데, 오른쪽 클릭은 무시)
     const handleClick = (event: MouseEvent) => {
       if (event.button === 0) toggleFullscreen();
     };

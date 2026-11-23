@@ -195,7 +195,7 @@ export function createTerminal({ scroll, spinner, input }: Elements, { speed, to
         });
         break;
       default:
-        return; // idle · retry · stall은 즉시 그릴 내용이 없음
+        return; // idle, retry, stall은 즉시 그릴 내용이 없음
     }
     blank();
   }
@@ -298,7 +298,7 @@ export function createTerminal({ scroll, spinner, input }: Elements, { speed, to
     start(act = 0) {
       void run(Number.isInteger(act) && act >= 0 && act <= LAST_ACT ? act : 0);
     },
-    /** 다음(+1)·이전(-1) 막으로 이동 */
+    /** 다음(+1), 이전(-1) 막으로 이동 */
     step(dir: 1 | -1) {
       const target = Math.min(LAST_ACT, Math.max(0, curAct + dir));
       if (target !== curAct) void run(target);

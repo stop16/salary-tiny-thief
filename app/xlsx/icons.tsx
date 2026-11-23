@@ -1,4 +1,4 @@
-// 리본·타이틀바 아이콘 스프라이트. 한글판 Microsoft 365 실제 화면 캡처를 보고 다시 그렸습니다.
+// 리본, 타이틀바 아이콘 스프라이트. 한글판 Microsoft 365 실제 화면 캡처를 보고 다시 그렸습니다.
 // 페이지에 <IconSprite />를 한 번 두고, <Icon name="이름" />으로 가져다 씁니다.
 import type { SVGProps } from "react";
 
@@ -291,7 +291,7 @@ export function IconSprite() {
           <path d="M20.5 20.5 27 27" stroke="#3b3b39" strokeWidth="1.6" strokeLinecap="round" />
         </symbol>
 
-        {/* 수식줄·하단 */}
+        {/* 수식줄, 하단 */}
         <symbol id="xl-kebab" viewBox="0 0 4 14">
           <circle cx="2" cy="3" r="1" fill="#424242" />
           <circle cx="2" cy="7" r="1" fill="#424242" />

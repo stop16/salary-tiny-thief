@@ -37,13 +37,13 @@ export default function Landing() {
       <header className="home-intro">
         <p className="docno">
           <span>대외비 솔루션 브로슈어 #0037</span>
-          <span>보존기한 · 퇴근할 때까지</span>
+          <span>보존기한: 퇴근할 때까지</span>
         </p>
         <h1 className="hero-title">월급 좀도둑 홀딩스</h1>
         <p className="hero-subtitle">생산성은 과대평가되었습니다. 당신의 비동기적 휴식을 지금 바로 혁신하세요.</p>
         <p className="hero-subtitle">
           월급 좀도둑 홀딩스는 땀 흘리지 않고도 바빠 보이는 엔터프라이즈급 위장 디스플레이를 무설치 SaaS 형태로
-          무상 제공합니다. Windows 업데이트, Excel 계산 지연, Claude Code·Codex 터미널을 원클릭 배포하고, 실시간
+          무상 제공합니다. Windows 업데이트, Excel 계산 지연, Claude Code와 Codex 터미널을 원클릭 배포하고, 실시간
           월급 회수 영수증과 연봉 단가표, 회의 인건비 청구서까지 한 번에 받아보세요. 전 세계 임원진과 인사팀이 가장
           껄끄러워하는 비공식 복지 플랫폼입니다.
         </p>

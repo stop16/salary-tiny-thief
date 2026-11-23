@@ -2,7 +2,7 @@ import { MicrosoftExcelLogo } from "@phosphor-icons/react/dist/ssr";
 import { Icon } from "./icons";
 import { FILE_NAME } from "./sheet";
 
-// 화면에서 움직이지 않는 부분(타이틀바·탭·리본·시트탭). 계산 진행과 무관해 그대로 그립니다.
+// 화면에서 움직이지 않는 부분(타이틀바, 탭, 리본, 시트탭). 계산 진행과 무관해 그대로 그립니다.
 
 export function TitleBar() {
   return (
