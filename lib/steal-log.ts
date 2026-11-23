@@ -3,7 +3,7 @@
  * 모든 값은 이 브라우저의 localStorage에만 두고 서버로 보내지 않습니다.
  */
 
-/** 위장 화면 ID. 화면 정보(이름·소개 페이지)는 lib/site.ts의 pages에 있습니다. */
+/** 위장 화면 ID. 화면 정보(이름과 소개 페이지)는 lib/site.ts의 pages에 있습니다. */
 export type ScreenId = "win11update" | "claude" | "codex" | "xlsx";
 
 /** 근로기준법 주 40시간 기준 월 소정근로시간(유급 주휴 포함) */
@@ -139,12 +139,12 @@ export function formatDuration(ms: number) {
 
 // 1초마다 저장해서 계산기 탭의 금액이 초 단위로 올라가게 합니다.
 const FLUSH_MS = 1_000;
-// 타이머 간격보다 훨씬 긴 공백은 절전·잠자기로 보고 버립니다.
+// 타이머 간격보다 훨씬 긴 공백은 절전이나 잠자기로 보고 버립니다.
 const MAX_GAP_MS = 60_000;
 
 /**
  * 위장 화면이 떠 있는 동안 시간을 몰래 기록합니다. 화면에는 아무것도 그리지 않습니다.
- * 탭이 보일 때만 세고, 1초마다·탭이 가려질 때·페이지를 떠날 때 저장합니다. 정리 함수를 돌려줍니다.
+ * 탭이 보일 때만 세고, 1초마다, 탭이 가려질 때, 페이지를 떠날 때 저장합니다. 정리 함수를 돌려줍니다.
  */
 export function startStealTracker(screen: ScreenId) {
   const start = Date.now();

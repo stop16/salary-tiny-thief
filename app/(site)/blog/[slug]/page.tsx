@@ -19,7 +19,7 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
-  // openGraph를 새로 정의하면 상위의 대표 이미지·사이트 이름이 통째로 사라지므로 이어 받습니다.
+  // openGraph를 새로 정의하면 상위의 대표 이미지와 사이트 이름이 통째로 사라지므로 이어 받습니다.
   const parentOg = (await parent).openGraph;
   return {
     title: post.title,

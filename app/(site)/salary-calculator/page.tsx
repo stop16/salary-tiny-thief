@@ -1,20 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Coins } from "@phosphor-icons/react/dist/ssr";
 import { GuideExtras } from "../_components/guide-extras";
+import { ToolLinks } from "../_components/tool-links";
 import { SalaryCalculator } from "./calculator";
 
 export const metadata: Metadata = {
   title: "월급 좀도둑 계산기 - 지금 이 순간 훔치고 있는 월급 실시간 계산",
   description:
-    "월급을 넣으면 초당 얼마를 받는지, 이 페이지를 연 뒤로 얼마를 벌었는지 실시간으로 올라갑니다. 가짜 화면을 띄워 둔 시간도 몰래 재서 지금까지 좀도둑질한 월급을 모아 보여 줍니다.",
+    "월급을 넣으면 초당 얼마를 받는지, 이 페이지를 연 뒤로 얼마를 벌었는지 실시간으로 올라갑니다. 가짜 화면을 띄워 둔 시간도 몰래 재서 좀도둑질한 월급을 4대 보험과 세금까지 뗀 명세서로 정산하고, 그 돈이면 치킨 몇 마리인지 알려 줍니다.",
   alternates: { canonical: "/salary-calculator" },
 };
 
 const faqs = [
   {
     q: "어떻게 계산하나요?",
-    a: "월급을 한 달 근무시간(기본 209시간)과 3,600초로 나눠 초당 월급을 구한 뒤, 흘러간 시간을 곱하고 원 단위로 반올림합니다. 월급 300만 원이면 1초에 약 4원, 1시간에 약 14,354원입니다. 세금과 4대 보험은 빼지 않은 세전 기준입니다.",
+    a: "월급을 한 달 근무시간(기본 209시간)과 3,600초로 나눠 초당 월급을 구한 뒤, 흘러간 시간을 곱하고 원 단위로 반올림합니다. 월급 300만 원이면 1초에 약 4원, 1시간에 약 14,354원입니다. 세금과 4대 보험은 빼지 않은 세전 기준이고, 공제 후 금액은 '좀도둑 급여명세서'에서 따로 보여 줍니다.",
+  },
+  {
+    q: "좀도둑 급여명세서의 4대 보험과 세금은 어떻게 계산하나요?",
+    a: "2026년 근로자 부담 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양보험은 건강보험료의 13.14%, 고용보험 0.9%)로 한 달 월급의 공제액을 구하고, 그 비율을 훔친 금액에 그대로 적용합니다. 소득세는 본인 1명, 비과세 수당 없음으로 가정한 어림값이고, 지방소득세는 소득세의 10%입니다. 국민연금 기준소득월액 상한, 부양가족, 식대 같은 비과세 수당은 반영하지 않아 실제 원천징수액과는 다릅니다.",
+  },
+  {
+    q: "'이 시간이라면 당신은' 물건 가격은 어디서 나왔나요?",
+    a: "2026년 한국에서 흔히 보이는 대략적인 가격입니다. 번 돈(세전)으로 살 수 있는 가장 비싼 물건을 보여 주고, 다음 물건까지 지금 속도로 얼마나 더 버텨야 하는지 계산합니다. 브랜드와 지역에 따라 실제 가격은 다릅니다.",
   },
   {
     q: "월급을 안 넣으면 얼마로 계산하나요?",
@@ -51,15 +59,11 @@ export default function SalaryCalculatorPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
       />
-      <Link href="/" className="guide-back reveal">
-        <ArrowLeft size={16} weight="bold" />
-        월급 좀도둑
-      </Link>
-
       <header className="hero calc-header reveal" style={{ animationDelay: "40ms" }}>
-        <span className="feature-icon feature-icon-calc">
-          <Coins size={26} weight="fill" />
-        </span>
+        <p className="docno">
+          <span>영수증 발급처</span>
+          <span>세전 기준 어림값</span>
+        </p>
         <div>
           <h1 className="guide-title">월급 좀도둑 계산기</h1>
           <p className="hero-subtitle">
@@ -82,10 +86,13 @@ export default function SalaryCalculatorPage() {
         </dl>
       </section>
 
+      <ToolLinks exclude="/salary-calculator" />
+
       <GuideExtras path="/salary-calculator" />
 
       <p className="landing-footer reveal" style={{ animationDelay: "280ms" }}>
-        계산은 재미로 보는 어림값이며 실제 급여·세금과는 다를 수 있습니다. 진짜로 일을 안 해도 된다는 뜻은 아닙니다.
+        계산은 재미로 보는 어림값이며 실제 급여나 세금과는 다를 수 있습니다. 자세한 기준과 면책 사항은{" "}
+        <Link href="/terms">이용약관</Link>에서 확인할 수 있습니다.
       </p>
     </>
   );

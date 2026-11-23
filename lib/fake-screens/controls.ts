@@ -28,7 +28,7 @@ function toggleFullscreen() {
 }
 
 /**
- * F11·왼쪽 클릭 → 전체 화면 전환/해제, 방향키 → 막 이동(화면에는 아무 표시 없음), 우클릭 메뉴 차단.
+ * F11 또는 왼쪽 클릭 → 전체 화면 전환/해제, 방향키 → 막 이동(화면에는 아무 표시 없음), 우클릭 메뉴 차단.
  * 정리 함수를 돌려줍니다.
  */
 export function bindScreenControls(step: (dir: 1 | -1) => void) {

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -9,17 +8,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const EFFECTIVE_DATE = "2026년 11월 9일";
+const EFFECTIVE_DATE = "2026년 11월 23일";
 
 export default function PrivacyPolicy() {
   return (
     <>
-      <Link href="/" className="guide-back reveal">
-        <ArrowLeft size={16} weight="bold" />
-        월급 좀도둑
-      </Link>
-
       <header className="hero reveal" style={{ animationDelay: "40ms" }}>
+        <p className="docno">
+          <span>사내 규정 제1호</span>
+          <span>개인정보 처리 기준</span>
+        </p>
         <h1 className="guide-title">개인정보처리방침</h1>
         <p className="hero-subtitle">
           {SITE_NAME}(이하 &lsquo;사이트&rsquo;)은 회원가입이나 로그인 없이 쓰는 사이트이며, 이용자가 직접 입력하는
@@ -28,7 +26,7 @@ export default function PrivacyPolicy() {
         </p>
       </header>
 
-      <article className="guide policy glass reveal" style={{ animationDelay: "120ms" }}>
+      <article className="guide policy doc-sheet" style={{ animationDelay: "120ms" }}>
         <section>
           <h2>1. 수집하는 정보</h2>
           <p>사이트는 이름, 이메일, 전화번호 등 이용자를 식별할 수 있는 정보를 직접 수집하지 않습니다.</p>
@@ -102,6 +100,7 @@ export default function PrivacyPolicy() {
           <h2>5. 방침의 변경</h2>
           <p>
             이 방침은 {EFFECTIVE_DATE}부터 적용됩니다. 내용이 바뀌면 이 페이지에 바로 반영하고 적용일을 고쳐 적습니다.
+            서비스 이용과 면책에 관한 사항은 <Link href="/terms">이용약관</Link>에서 함께 확인할 수 있습니다.
           </p>
         </section>
       </article>

@@ -31,5 +31,6 @@ export function useElapsed() {
     const now = Date.now();
     setClock({ start: now, now });
   };
-  return { elapsed: clock ? clock.now - clock.start : 0, reset };
+  // start는 서버 렌더링 때는 null이라, 시각을 찍는 쪽은 null일 때 빈칸으로 둡니다.
+  return { elapsed: clock ? clock.now - clock.start : 0, start: clock?.start ?? null, reset };
 }

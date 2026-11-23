@@ -7,7 +7,7 @@ import { TOPIC_LABELS } from "@/lib/fake-screens/topic-labels";
 
 type Act = { name: string; desc: string };
 
-/** 시나리오·막을 고르는 위장 화면 소개 페이지 공용 패널 (사용 방법 + 막 목록) */
+/** 시나리오와 막을 고르는 위장 화면 소개 페이지 공용 패널 (사용 방법 + 막 목록) */
 export default function ScreenLauncher({ screenPath, steps, acts }: { screenPath: string; steps: string[]; acts: Act[] }) {
   // 0 = 랜덤, 1~4 = 시나리오 고정
   const [topic, setTopic] = useState(0);
@@ -52,7 +52,7 @@ export default function ScreenLauncher({ screenPath, steps, acts }: { screenPath
           {acts.map(({ name, desc }, i) => (
             <div key={name} className="act-row">
               <dt>
-                {i}막 · {name}
+                {i}막 {name}
               </dt>
               <dd>{desc}</dd>
               <dd className="act-launch-cell">

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowClockwise, ArrowUpRight, Copy, Trash } from "@phosphor-icons/react";
+import { ArrowClockwise, ArrowUpRight, Copy, PencilSimple, Trash } from "@phosphor-icons/react";
 import {
   DEFAULT_MONTHLY_HOURS,
   type ScreenId,
@@ -18,8 +18,10 @@ import {
 import { SITE_URL, screenPages } from "@/lib/site";
 import { ScreenIcon } from "../_components/screen-icon";
 import { useElapsed, useSalary, useStealLog } from "../_components/use-steal";
+import { LootList, LootSpotlight, PayslipCard } from "./settlement";
+import { payslip } from "@/lib/payslip";
 
-// 화면 ID → 이름·소개 페이지. 목록은 lib/site.ts 한 곳에서 관리합니다.
+// 화면 ID → 이름과 소개 페이지. 목록은 lib/site.ts 한 곳에서 관리합니다.
 const SCREENS = new Map(screenPages.map((p) => [p.screen.id, { name: p.screen.name, guide: p.path }]));
 const screenName = (id: ScreenId) => SCREENS.get(id)?.name ?? id;
 
@@ -39,50 +41,84 @@ const withCommas = (text: string) => {
 const sessionTime = (start: number) =>
   new Date(start).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
 
-/** 이 페이지를 연 뒤로 번 월급: 페이지의 주인공이라 맨 위에 크게 둡니다. */
-function LiveCounter() {
-  const salary = useSalary();
-  const { elapsed, reset } = useElapsed();
-  const perSecond = wonPerSecond(salary);
+type Source = "live" | "stolen";
 
-  const rates = [
-    { label: "1초", won: perSecond },
-    { label: "1분", won: perSecond * 60 },
-    { label: "1시간", won: perSecond * 3600 },
-    { label: "하루 8시간", won: perSecond * 3600 * 8 },
-  ];
+/**
+ * 맨 위 큰 카드: 번 돈과, 그 돈으로 얻은 물건. 페이지에 들어오자마자 눈에 들어와야 하는 부분입니다.
+ * 금액은 '이 페이지를 연 뒤로 번 돈'과 '가짜 화면으로 훔친 돈' 중에서 고릅니다.
+ */
+function Hero({
+  source,
+  onSource,
+  hasRecord,
+  ms,
+  won,
+  perSecond,
+  onReset,
+}: {
+  source: Source;
+  onSource: (s: Source) => void;
+  hasRecord: boolean;
+  ms: number;
+  won: number;
+  perSecond: number;
+  onReset: () => void;
+}) {
+  const salary = useSalary();
 
   return (
     <section className="calc-card calc-hero glass reveal" style={{ animationDelay: "80ms" }} aria-labelledby="calc-live">
       <div className="calc-hero-main">
-        <h2 id="calc-live" className="calc-label">
-          <span className="calc-live-dot" aria-hidden="true" />
-          이 페이지를 연 뒤로 번 월급
-        </h2>
+        <div className="calc-hero-head">
+          <h2 id="calc-live" className="calc-label">
+            {source === "live" ? "이 페이지를 연 뒤로 번 월급" : "가짜 화면으로 훔친 월급"}
+          </h2>
+          {hasRecord && (
+            <div className="calc-toggle" role="group" aria-label="보여 줄 금액">
+              <button type="button" aria-pressed={source === "live"} onClick={() => onSource("live")}>
+                이 페이지
+              </button>
+              <button type="button" aria-pressed={source === "stolen"} onClick={() => onSource("stolen")}>
+                가짜 화면
+              </button>
+            </div>
+          )}
+        </div>
         <p className="calc-counter" aria-live="off">
-          {Math.round((elapsed / 1000) * perSecond).toLocaleString("ko-KR")}
+          {Math.round(won).toLocaleString("ko-KR")}
           <span className="calc-counter-unit">원</span>
         </p>
         <div className="calc-counter-meta">
           <span>
-            {formatDuration(elapsed)} 경과 · {salary.isDefault ? "최저시급 기준" : `월급 ${formatWon(salary.monthly)} 기준`}
+            {source === "live" ? `${formatDuration(ms)} 경과` : `총 ${formatDuration(ms)}`},{" "}
+            {salary.isDefault ? "최저시급 기준" : `월급 ${formatWon(salary.monthly)} 기준`}
           </span>
-          <button type="button" className="calc-button calc-button-quiet" onClick={reset}>
-            <ArrowClockwise size={14} weight="bold" />
-            다시 재기
-          </button>
+          {salary.isDefault && (
+            <button type="button" className="calc-button calc-button-quiet" onClick={goToSalaryForm}>
+              <PencilSimple size={14} weight="bold" />
+              내 월급 입력하기
+            </button>
+          )}
+          {source === "live" && (
+            <button type="button" className="calc-button calc-button-quiet" onClick={onReset}>
+              <ArrowClockwise size={14} weight="bold" />
+              다시 재기
+            </button>
+          )}
         </div>
       </div>
-      <dl className="calc-rates">
-        {rates.map(({ label, won }) => (
-          <div key={label}>
-            <dt>{label}에</dt>
-            <dd>{formatWon(won)}</dd>
-          </div>
-        ))}
-      </dl>
+      <LootSpotlight won={won} perSecond={perSecond} />
     </section>
   );
+}
+
+/** 아래 '내 월급' 칸으로 내려가서 월급 입력란에 바로 커서를 둡니다. */
+function goToSalaryForm() {
+  const section = document.getElementById("calc-salary")?.closest("section");
+  const input = document.getElementById("calc-monthly");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  section?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  input?.focus({ preventScroll: true });
 }
 
 /** 월급 입력: 입력 중인 글자는 따로 들고 있어서 저장소가 막혀 있어도 입력은 됩니다. */
@@ -92,6 +128,13 @@ function SalaryForm() {
   const [hoursDraft, setHoursDraft] = useState<string | null>(null);
 
   const wage = minimumWage();
+  const perSecond = wonPerSecond(salary);
+  const rates = [
+    { label: "1초", won: perSecond },
+    { label: "1분", won: perSecond * 60 },
+    { label: "1시간", won: perSecond * 3600 },
+    { label: "하루 8시간", won: perSecond * 3600 * 8 },
+  ];
   const monthlyText = monthlyDraft ?? salary.monthly.toLocaleString("ko-KR");
   const hoursText = hoursDraft ?? String(salary.hours);
 
@@ -110,6 +153,7 @@ function SalaryForm() {
           <span>월급(세전)</span>
           <span className="calc-input">
             <input
+              id="calc-monthly"
               inputMode="numeric"
               autoComplete="off"
               placeholder={(wage.hourly * salary.hours).toLocaleString("ko-KR")}
@@ -150,6 +194,14 @@ function SalaryForm() {
         근무시간 209시간은 주 40시간 기준 법정 월 소정근로시간입니다. 입력한 값은 이 브라우저에만 저장되고 어디로도
         보내지 않습니다.
       </p>
+      <dl className="calc-rates calc-rates-small">
+        {rates.map(({ label, won }) => (
+          <div key={label}>
+            <dt>{label}에</dt>
+            <dd>{formatWon(won)}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }
@@ -260,9 +312,32 @@ function StealRecord() {
 }
 
 export function SalaryCalculator() {
+  const salary = useSalary();
+  const log = useStealLog();
+  const { elapsed, reset } = useElapsed();
+  const [picked, setPicked] = useState<Source | null>(null);
+
+  const perSecond = wonPerSecond(salary);
+  const stolenMs = totalMs(log);
+  const hasRecord = stolenMs >= 1000;
+  // 고르지 않았으면 가짜 화면 기록이 있을 때 그쪽을 보여 줍니다.
+  const source: Source = hasRecord ? (picked ?? "stolen") : "live";
+  const ms = source === "live" ? elapsed : stolenMs;
+  const won = (ms / 1000) * perSecond;
+
   return (
     <div className="calc-layout">
-      <LiveCounter />
+      <Hero
+        source={source}
+        onSource={setPicked}
+        hasRecord={hasRecord}
+        ms={ms}
+        won={won}
+        perSecond={perSecond}
+        onReset={reset}
+      />
+      <LootList won={won} />
+      <PayslipCard slip={payslip(won, salary.monthly)} ms={ms} />
       <SalaryForm />
       <StealRecord />
     </div>

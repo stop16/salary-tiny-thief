@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, WindowsLogo } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { GuideExtras } from "../_components/guide-extras";
 import { StealSummary } from "../_components/steal-summary";
+import { ScreenPreview } from "../_components/screen-preview";
 
 export const metadata: Metadata = {
   title: "가짜 윈도우 업데이트 화면 - 일하는 척 모니터에 띄워두기",
@@ -32,11 +33,15 @@ const faqs = [
   },
   {
     q: "띄워 두면 모니터가 꺼지지 않나요?",
-    a: "이 화면은 절전을 막지 않습니다. 오래 띄워 두려면 운영체제의 화면 끄기·절전 시간을 늘려 두세요. 업데이트 중인데 모니터가 꺼지면 꽤 어색합니다.",
+    a: "이 화면은 절전을 막지 않습니다. 오래 띄워 두려면 운영체제의 화면 끄기와 절전 시간을 늘려 두세요. 업데이트 중인데 모니터가 꺼지면 꽤 어색합니다.",
   },
   {
     q: "오른쪽 클릭이 안 되는데 고장인가요?",
     a: "일부러 막아 두었습니다. 진짜 업데이트 화면에는 오른쪽 클릭 메뉴가 뜨지 않기 때문입니다. 탭을 닫으면 원래대로 쓸 수 있습니다.",
+  },
+  {
+    q: "기다리면 37%가 언젠가 오르나요?",
+    a: "오르지 않습니다. 몇 시간을 띄워 두어도 37%이고, 움직이는 것은 가운데의 점 다섯 개뿐입니다. 100%가 되어 재부팅하는 장면은 일부러 만들지 않았습니다.",
   },
   {
     q: "개인정보가 저장되나요?",
@@ -47,21 +52,23 @@ const faqs = [
 export default function WindowsUpdateGuide() {
   return (
     <>
-      <Link href="/" className="guide-back reveal">
-        <ArrowLeft size={16} weight="bold" />
-        월급 좀도둑
-      </Link>
-
       <header className="hero reveal" style={{ animationDelay: "40ms" }}>
-        <span className="feature-icon">
-          <WindowsLogo size={26} weight="fill" />
-        </span>
+        <p className="docno">
+          <span>번호표 01</span>
+          <span>위장 화면 사용 안내</span>
+        </p>
         <h1 className="guide-title">가짜 윈도우 업데이트 화면</h1>
         <p className="hero-subtitle">
           일하기 싫은 날, 모니터에 띄워 두기만 하면 되는 Windows 11 업데이트 화면입니다. 진행률은 37%에서 절대 움직이지
           않습니다. 설치도, 회원가입도 필요 없습니다.
         </p>
       </header>
+
+      <ScreenPreview
+        src="/screens/windows-update-37.png"
+        alt="파란 바탕 가운데에 흰 점 다섯 개가 돌고, 그 아래 '업데이트 작업 중', '37%', '컴퓨터를 계속 켜 두세요.'가 적힌 가짜 Windows 업데이트 화면"
+        caption="미리 보기: 실제로 뜨는 화면입니다. 진행률은 37%에서 움직이지 않습니다."
+      />
 
       <section className="guide glass reveal" style={{ animationDelay: "120ms" }} aria-labelledby="guide-steps">
         <h2 id="guide-steps" className="queue-title">사용 방법</h2>
@@ -78,6 +85,70 @@ export default function WindowsUpdateGuide() {
 
       <StealSummary screen="win11update" />
 
+      <article className="guide policy doc-sheet reveal" style={{ animationDelay: "180ms" }} aria-label="화면 해설과 제작 노트">
+        <section>
+          <h2>화면 해설: 무엇이 보이나</h2>
+          <p>
+            화면을 띄우면 Windows 업데이트 특유의 파란 바탕이 모니터를 가득 채웁니다. 한가운데에는 흰 점 다섯 개가 원을
+            그리며 돌고, 그 아래 세 줄이 적혀 있습니다. &lsquo;업데이트 작업 중&rsquo;, &lsquo;37%&rsquo;, &lsquo;컴퓨터를 계속 켜
+            두세요.&rsquo; 화면에 있는 것은 이것이 전부입니다.
+          </p>
+          <p>
+            점 다섯 개는 0.24초 간격으로 차례로 출발해 빨라졌다 느려졌다 하며 두 바퀴를 돌고, 잠깐 사라졌다가 5.5초마다 같은
+            동작을 되풀이합니다. 숫자는 처음부터 끝까지 37%입니다. 마우스 포인터는 화면 위에서 보이지 않고, 글자 크기는
+            모니터 높이에 맞춰 커지거나 작아집니다. 1080p 모니터 기준으로 글자는 약 22픽셀이라, 노트북에서 띄우든 큰
+            모니터에서 띄우든 비율이 같습니다. Windows에서는 Segoe UI와 맑은 고딕의 얇은 굵기로 그리고, 그 글꼴이 없는
+            컴퓨터에서는 비슷한 한글 글꼴로 대신합니다.
+          </p>
+        </section>
+
+        <section>
+          <h2>왜 하필 37%에서 멈추나 (제작 뒷이야기)</h2>
+          <p>
+            진행률이 움직이면 언젠가 100%가 됩니다. 100%가 되면 재부팅을 해야 하는데, 이 화면은 재부팅하는 법을 모릅니다.
+            그래서 숫자를 움직이지 않기로 했습니다.
+          </p>
+          <p>
+            숫자 고르기에는 나름의 회의가 있었습니다. 0%는 &lsquo;이제 막 시작했네&rsquo;라는 말을 듣고, 99%는 &lsquo;곧
+            끝나겠네&rsquo;라며 옆에서 같이 기다려 주는 친절한 동료를 부릅니다. 37%는 끝이 언제인지 아무도 짐작하지 못하는
+            숫자라, 질문이 따라오지 않습니다. 대신 점은 쉬지 않고 돌게 했습니다. 숫자가 멈춰 있어도 무언가 돌고 있으면
+            사람들은 &lsquo;멈춘 게 아니라 일하는 중&rsquo;이라고 받아들입니다.
+          </p>
+          <p>
+            그 밖의 장치는 들키지 않기 위한 것들입니다. 진짜 업데이트 화면에서 커서가 돌아다니면 이상하니 숨겼고, 오른쪽
+            클릭 메뉴는 막았고, 브라우저 탭 제목도 &lsquo;Windows 업데이트&rsquo;로 바꿨습니다. 덧붙여 화면 낭독기에도 이
+            화면은 진행률 37%라고 정직하게 알려 줍니다. 거짓말은 한 군데에서만 하는 것이 원칙입니다.
+          </p>
+        </section>
+
+        <section>
+          <h2>어울리는 상황과 안 어울리는 상황</h2>
+          <p>
+            어울리는 곳은 Windows 컴퓨터를 쓰는 사무실, 점심 직후 소화가 덜 된 오후, 그리고 &lsquo;업데이트 때문에 컴퓨터를
+            못 써요&rsquo;가 아직 통하는 평화로운 부서입니다. 동료에게 장난으로 띄워 주거나, 사내 행사에서 IT 농담 소품으로
+            쓰기에도 좋습니다.
+          </p>
+          <ul>
+            <li>
+              <strong>맥에서 띄우는 경우.</strong> 모양이 Windows 11 그대로라, 사과 로고가 붙은 노트북에 이 화면이 뜨면 해명할
+              거리가 하나 늘어납니다.
+            </li>
+            <li>
+              <strong>IT 팀이 업데이트를 직접 관리하는 회사.</strong> &lsquo;그 업데이트, 저희가 보낸 적 없는데요&rsquo;라는
+              말을 듣게 됩니다.
+            </li>
+            <li>
+              <strong>반나절 넘게 띄워 두는 경우.</strong> 진짜 업데이트는 언젠가 끝납니다. 오후 내내 37%면 걱정해 주는 사람이
+              생기고, 걱정은 대개 IT 팀 호출로 이어집니다.
+            </li>
+            <li>
+              <strong>자리를 비울 때 화면 잠금이 규정인 곳.</strong> 이 화면은 잠금이 아닙니다. 누가 마우스를 한 번 누르면
+              전체 화면이 풀리고 열려 있던 창이 그대로 드러납니다. 보안 규정이 있다면 규정대로 잠그는 것이 맞습니다.
+            </li>
+          </ul>
+        </section>
+      </article>
+
       <section className="guide policy glass reveal" style={{ animationDelay: "160ms" }} aria-labelledby="guide-faq">
         <h2 id="guide-faq" className="queue-title">자주 묻는 질문</h2>
         <dl className="faq">
@@ -93,7 +164,7 @@ export default function WindowsUpdateGuide() {
       <GuideExtras path="/windows-update" />
 
       <p className="landing-footer reveal" style={{ animationDelay: "200ms" }}>
-        화면을 띄우면 브라우저 탭 제목도 &lsquo;Windows 업데이트&rsquo;로 바뀝니다. 들켰을 때의 일은 각자 알아서.
+        화면을 띄우면 브라우저 탭 제목도 &lsquo;Windows 업데이트&rsquo;로 바뀝니다. 이 화면은 직장인 유머 패러디이며, 잠시 숨 돌릴 때나 동료와 가볍게 웃는 용도로 즐겨 주세요.
       </p>
     </>
   );

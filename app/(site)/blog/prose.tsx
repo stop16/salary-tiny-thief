@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Block } from "@/lib/posts";
@@ -66,6 +67,19 @@ export function Prose({ blocks }: { blocks: Block[] }) {
               <blockquote key={i}>
                 <p>{inline(block.text)}</p>
               </blockquote>
+            );
+          case "image":
+            return (
+              <figure key={i} className="screen-shot">
+                <Image
+                  src={block.src}
+                  alt={block.alt}
+                  width={block.width}
+                  height={block.height}
+                  sizes="(max-width: 860px) 100vw, 680px"
+                />
+                {block.caption && <figcaption>{inline(block.caption)}</figcaption>}
+              </figure>
             );
         }
       })}

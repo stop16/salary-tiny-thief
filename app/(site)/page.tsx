@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { posts } from "@/lib/posts";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, screenPages } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { PostCard } from "./blog/post-card";
 import { CalculatorCard } from "./_components/calculator-card";
-import { ScreenIcon } from "./_components/screen-icon";
+import { LaunchPad } from "./_components/launch-pad";
+import { ToolLinks } from "./_components/tool-links";
 
 // 홈의 정식 주소. alternates를 덮어쓰므로 루트 레이아웃의 RSS 링크도 다시 넣습니다.
 export const metadata: Metadata = {
@@ -33,59 +33,51 @@ export default function Landing() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <div className="home-top">
-        <header className="home-hero reveal">
-          <h1 className="hero-title">월급 좀도둑</h1>
-          <p className="hero-subtitle">당신의 월급은 루팡이라 부르기엔 너무 적습니다...</p>
-        </header>
+
+      <header className="home-intro">
+        <p className="docno">
+          <span>문서번호 좀도둑-0037</span>
+          <span>보존기한 퇴근할 때까지</span>
+        </p>
+        <h1 className="hero-title">월급 좀도둑</h1>
+        <p className="hero-subtitle">당신의 월급은 루팡이라 부르기엔 너무 적습니다...</p>
+        <p className="hero-subtitle">
+          월급 좀도둑은 일하는 척이 필요할 때 띄우는 가짜 업무 화면 모음입니다. Windows 업데이트, Excel 계산 중, Claude
+          Code, Codex 화면을 아무것도 설치하지 않고 브라우저에서 바로 전체 화면으로 띄울 수 있으며, 월급 좀도둑
+          계산기와 연봉별 단가표, 회의 비용 계산기, 직장생활 글을 모은 사내 게시판도 함께 비치되어 있습니다. 전부 웃자고
+          만든 패러디이며, 실제 업무 성과는 보장하지 않습니다.
+        </p>
+      </header>
+
+      <div className="home-main">
+        <section id="screens" className="home-launch" aria-labelledby="home-screens">
+          <div className="sec-head">
+            <h2 id="home-screens">지금 띄울 화면</h2>
+            <span>카드를 누르면 사용 안내 페이지로 이동하며, 설치 없이 바로 띄울 수 있습니다</span>
+          </div>
+          <LaunchPad quickLaunch />
+        </section>
         <CalculatorCard />
       </div>
 
-      <section className="screen-section" aria-labelledby="home-screens">
-        <div className="screen-section-head reveal" style={{ animationDelay: "120ms" }}>
-          <h2 id="home-screens">일하는 척 화면</h2>
-          <span>{screenPages.length}개</span>
-        </div>
-        <ul className="screen-grid">
-          {screenPages.map(({ path, screen }, i) => (
-            <li key={path} className="reveal" style={{ animationDelay: `${160 + i * 40}ms` }}>
-              <Link href={path} className="screen-card glass">
-                <ScreenIcon id={screen.id} />
-                <div className="screen-card-body">
-                  <h3>{screen.name}</h3>
-                  <p>{screen.tagline}</p>
-                </div>
-                <span className="screen-card-cta">
-                  띄우기
-                  <ArrowUpRight size={14} weight="bold" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <ToolLinks title="월급과 회의 계산 도구" note="2026년 요율 기준 어림 계산" />
 
-      <section className="home-posts reveal" style={{ animationDelay: "320ms" }} aria-labelledby="home-posts">
-        <div className="home-posts-head">
-          <h2 id="home-posts">블로그</h2>
-          <Link href="/blog">
-            전체 글 보기
-            <ArrowUpRight size={14} weight="bold" />
-          </Link>
+      <section className="sec" aria-labelledby="home-posts">
+        <div className="sec-head">
+          <h2 id="home-posts">사내 게시판</h2>
+          <span>최근 글</span>
         </div>
         <ul className="post-list">
-          {posts.slice(0, 4).map((post) => (
+          {posts.slice(0, 5).map((post) => (
             <li key={post.slug}>
-              <PostCard post={post} />
+              <PostCard post={post} compact />
             </li>
           ))}
         </ul>
+        <Link href="/blog" className="more-link">
+          글 {posts.length}개 전부 보기 →
+        </Link>
       </section>
-
-      <p className="landing-footer reveal" style={{ animationDelay: "400ms" }}>
-        모든 화면은 웃자고 만든 패러디이며, 컴퓨터에 아무것도 설치하거나 바꾸지 않습니다. 각 프로그램의 제작사와는
-        관계없습니다. 화면을 띄운 뒤 클릭하거나 F11을 누르면 전체 화면이 됩니다.
-      </p>
     </>
   );
 }

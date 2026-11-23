@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { posts } from "@/lib/posts";
 import { SITE_NAME } from "@/lib/site";
 import { PostCard } from "./post-card";
@@ -14,12 +12,11 @@ export const metadata: Metadata = {
 export default function BlogIndex() {
   return (
     <>
-      <Link href="/" className="guide-back reveal">
-        <ArrowLeft size={16} weight="bold" />
-        월급 좀도둑
-      </Link>
-
       <header className="hero reveal" style={{ animationDelay: "40ms" }}>
+        <p className="docno">
+          <span>사내 게시판</span>
+          <span>직장생활과 일 줄이는 요령</span>
+        </p>
         <h1 className="guide-title">블로그</h1>
         <p className="hero-subtitle">
           잘 쉬는 법과 잘 일하는 법은 생각보다 가까이 있습니다. 직장생활, 업무 효율, 사무실 건강에 관한 이야기를

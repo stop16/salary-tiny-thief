@@ -57,11 +57,11 @@ export function rowClass(row: number) {
 
 export function cellAt(col: string, row: number, done: number): Cell {
   if (row === 1) return col === "A" ? { text: "2026년 4분기 지점별 매출 보고서", className: "title" } : EMPTY;
-  if (row === 2) return col === "A" ? { text: "단위: 천원 · 기준일 2026-11-02 · 영업기획팀", className: "note" } : EMPTY;
+  if (row === 2) return col === "A" ? { text: "단위: 천원, 기준일: 2026-11-02, 작성: 영업기획팀", className: "note" } : EMPTY;
   if (row === HEADER_ROW) return { text: HEADERS[COLS.indexOf(col)] ?? "" };
   if (row === TOTAL_ROW) return col === "A" ? { text: "합계" } : "CDEFGHIJ".includes(col) ? BUSY : EMPTY;
   if (row === TOTAL_ROW + 2 && col === "A") {
-    return { text: "※ 달성률·증감률은 매출_원본 시트(1,048,575행) 기준 자동 계산", className: "note" };
+    return { text: "※ 달성률과 증감률은 매출_원본 시트(1,048,575행) 기준 자동 계산", className: "note" };
   }
 
   const i = row - FIRST_DATA_ROW;
@@ -94,7 +94,8 @@ export function cellAt(col: string, row: number, done: number): Cell {
 export function nextStep(progress: number): { progress: number; wait: number } {
   if (progress >= 99) return { progress: 0, wait: 9000 };
   return {
-    progress: progress + (Math.random() < 0.15 ? 2 : 1),
+    // 36에서 2칸 뛰면 37%의 멈춤을, 98에서 뛰면 99%를 건너뛰므로 그 두 자리에서는 1칸만 갑니다.
+    progress: progress + (progress !== 36 && progress !== 98 && Math.random() < 0.15 ? 2 : 1),
     wait: progress === 37 ? 25000 : 600 + Math.random() * 2400,
   };
 }

@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
     ...pages.map((page) => ({
       url: `${SITE_URL}${page.path}`,
-      lastModified: new Date(page.published),
+      lastModified: new Date(page.updated ?? page.published),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
@@ -24,9 +24,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    // 소개 페이지는 화면 목록이 바뀔 때마다 날짜를 갱신합니다.
-    { url: `${SITE_URL}/about`, lastModified: new Date("2026-11-02"), changeFrequency: "monthly", priority: 0.5 },
+    // 소개 페이지는 기능이나 화면 목록이 바뀔 때마다 날짜를 갱신합니다.
+    { url: `${SITE_URL}/about`, lastModified: new Date("2026-11-23"), changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/contact`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${SITE_URL}/privacy`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/privacy`, lastModified: new Date("2026-11-23"), changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/terms`, lastModified: new Date("2026-11-23"), changeFrequency: "yearly", priority: 0.3 },
   ];
 }

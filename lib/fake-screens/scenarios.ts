@@ -1,7 +1,7 @@
 /*
  * Claude Code 위장 화면 시나리오
  *
- * 막(act) 구성: 0 시작 · 1 착수 · 2 작업 · 3 버벅임 · 4 무한 대기
+ * 막(act) 구성: 0 시작, 1 착수, 2 작업, 3 버벅임, 4 무한 대기
  * diff 줄 형식: "<종류><줄번호>|<코드>"  종류 = " " 유지, "+" 추가, "-" 삭제
  */
 
@@ -185,7 +185,7 @@ export const TOPICS: Topic[] = [
     todos: [
       "세션 사용처 전수 조사",
       "refresh_tokens 테이블 마이그레이션 작성",
-      "토큰 발급·검증 모듈 구현",
+      "토큰 발급과 검증 모듈 구현",
       "인증 미들웨어 교체 (세션 폴백 유지)",
       "통합 테스트 통과 확인",
       "스테이징 마이그레이션 드라이런",
@@ -341,10 +341,10 @@ export const TOPICS: Topic[] = [
     todos: [
       "현재 동작 고정용 특성 테스트 작성",
       "수수료 계산 로직 분리",
-      "카드·계좌이체·간편결제 어댑터 분리",
+      "카드, 계좌이체, 간편결제 어댑터 분리",
       "PaymentManager를 얇은 퍼사드로 축소",
       "전체 회귀 테스트 통과 확인",
-      "9월 정산 배치 결과 신·구 비교 검증",
+      "9월 정산 배치 결과 신구 비교 검증",
     ],
     acts: [
       [{ t: "idle" }],
@@ -503,7 +503,7 @@ export const TOPICS: Topic[] = [
           ],
         },
         { t: "retry", n: 5 },
-        { t: "say", text: "회귀 테스트 1,284건이 모두 통과했습니다. 마지막으로 9월 정산 배치를 신·구 코드로 각각 돌려 결과를 비교하겠습니다." },
+        { t: "say", text: "회귀 테스트 1,284건이 모두 통과했습니다. 마지막으로 9월 정산 배치를 신구 코드로 각각 돌려 결과를 비교하겠습니다." },
         { t: "todo", done: 5 },
       ],
       [{ t: "stall", cmd: "node scripts/settlement-diff.js --month 2026-09 --compare legacy" }],
@@ -520,18 +520,18 @@ export const TOPICS: Topic[] = [
       ["1w ago", "Update project memory"],
     ],
     todos: [
-      "서비스·저장소 목록 정리",
+      "서비스와 저장소 목록 정리",
       "동기 호출(HTTP/gRPC) 관계 추출",
-      "이벤트 발행·구독 관계 추출",
+      "이벤트 발행과 구독 관계 추출",
       "시스템 아키텍처 다이어그램 작성",
-      "주문·결제 시퀀스 다이어그램 작성",
+      "주문과 결제 시퀀스 다이어그램 작성",
       "다이어그램 렌더링 검증",
     ],
     acts: [
       [{ t: "idle" }],
       [
-        { t: "prompt", text: "우리 커머스 플랫폼 서비스 구조 파악해서 아키텍처 다이어그램이랑 주문·결제 시퀀스 다이어그램 Mermaid로 docs에 정리해줘" },
-        { t: "say", text: "서비스 목록과 서비스 간 호출, 이벤트 발행·구독 관계를 먼저 파악하겠습니다." },
+        { t: "prompt", text: "우리 커머스 플랫폼 서비스 구조 파악해서 아키텍처 다이어그램이랑 주문 결제 시퀀스 다이어그램 Mermaid로 docs에 정리해줘" },
+        { t: "say", text: "서비스 목록과 서비스 간 호출, 이벤트 발행과 구독 관계를 먼저 파악하겠습니다." },
         { t: "task", desc: "서비스 간 의존 관계 조사", uses: 27, tokens: "66.9k", time: "1m 31s" },
         { t: "todo", done: 0, doing: false },
       ],
@@ -545,7 +545,7 @@ export const TOPICS: Topic[] = [
         { t: "todo", done: 2 },
         { t: "search", pattern: 'publish\\("', path: "services", n: 12 },
         { t: "search", pattern: 'subscribe\\("', path: "services", n: 9 },
-        { t: "say", text: "이벤트는 Kafka 토픽 7개로 오갑니다. order.created는 payment·inventory가, payment.approved는 order·notification이 구독하는 구조입니다." },
+        { t: "say", text: "이벤트는 Kafka 토픽 7개로 오갑니다. order.created는 payment와 inventory가, payment.approved는 order와 notification이 구독하는 구조입니다." },
         { t: "todo", done: 3 },
         {
           t: "write",
@@ -589,7 +589,7 @@ export const TOPICS: Topic[] = [
           t: "write",
           file: "docs/architecture/order-payment-sequence.md",
           n: 61,
-          lines: ["# 주문·결제 시퀀스", "", "```mermaid", "sequenceDiagram", "  autonumber", "  participant C as Client"],
+          lines: ["# 주문과 결제 시퀀스", "", "```mermaid", "sequenceDiagram", "  autonumber", "  participant C as Client"],
         },
       ],
       [
