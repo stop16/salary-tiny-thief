@@ -14,13 +14,13 @@ export default function BlogIndex() {
     <>
       <header className="hero reveal" style={{ animationDelay: "40ms" }}>
         <p className="docno">
-          <span>사내 게시판</span>
-          <span>직장생활과 일 줄이는 요령</span>
+          <span>인사팀 비추천 매거진</span>
+          <span>합법적 생존 전략 리포트</span>
         </p>
-        <h1 className="guide-title">블로그</h1>
+        <h1 className="guide-title">사내 게시판</h1>
         <p className="hero-subtitle">
-          잘 쉬는 법과 잘 일하는 법은 생각보다 가까이 있습니다. 직장생활, 업무 효율, 사무실 건강에 관한 이야기를
-          씁니다.
+          위대한 태만에는 철저한 이론적 토대가 필요합니다. 연차 방어, 칼퇴 단축키, 번아웃 관리 등 임직원 생존을 위한
+          실전 브리핑을 발행합니다.
         </p>
       </header>
 

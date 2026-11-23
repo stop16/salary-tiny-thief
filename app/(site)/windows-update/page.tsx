@@ -54,13 +54,13 @@ export default function WindowsUpdateGuide() {
     <>
       <header className="hero reveal" style={{ animationDelay: "40ms" }}>
         <p className="docno">
-          <span>번호표 01</span>
-          <span>위장 화면 사용 안내</span>
+          <span>솔루션 01</span>
+          <span>무응답 위장 매뉴얼</span>
         </p>
         <h1 className="guide-title">가짜 윈도우 업데이트 화면</h1>
         <p className="hero-subtitle">
-          일하기 싫은 날, 모니터에 띄워 두기만 하면 되는 Windows 11 업데이트 화면입니다. 진행률은 37%에서 절대 움직이지
-          않습니다. 설치도, 회원가입도 필요 없습니다.
+          최고의 작업은 아무것도 하지 않는 작업입니다. 37%에서 한 치의 오차도 없이 영원히 멈춰 있는 프리미엄 Windows 11
+          업데이트 디스플레이를 무설치로 배포합니다.
         </p>
       </header>
 

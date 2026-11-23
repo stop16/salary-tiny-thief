@@ -37,7 +37,7 @@ export function SiteShell({ children, ads = true }: { children: React.ReactNode;
       <header className="site-header">
         <Link href="/" className="site-logo">
           {SITE_NAME}
-          <small>salarytinythief.com</small>
+          <small>SLOTH HOLDINGS · CORPS</small>
         </Link>
         <SiteNav />
       </header>
@@ -46,8 +46,8 @@ export function SiteShell({ children, ads = true }: { children: React.ReactNode;
 
       <footer className="site-footer">
         <p>
-          모든 화면은 웃자고 만든 패러디입니다. 컴퓨터에는 아무것도 설치되지 않고, 각 프로그램 제작사와도 관계없습니다.
-          <br />© 2026 {SITE_NAME}
+          본 솔루션은 100% 유머 패러디 시뮬레이션입니다. 귀하의 사내 PC에 어떠한 프로그램도 설치하지 않으며, 언급된 글로벌 테크 기업들과 아무런 제휴도 맺지 않았습니다(그쪽에서 먼저 거절했습니다).
+          <br />© 2026 {SITE_NAME} 홀딩스 · 모든 책임은 귀하의 연기력에 있습니다
         </p>
         <nav aria-label="사이트 정보">
           {footerLinks.map(({ href, label }) => (

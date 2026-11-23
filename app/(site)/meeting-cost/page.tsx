@@ -71,14 +71,14 @@ export default function MeetingCostPage() {
       />
       <header className="hero calc-header">
         <p className="docno">
-          <span>회의록 번호 좀도둑-회의-0001</span>
-          <span>세전 인건비 기준</span>
+          <span>내부 감사 리포트 #0001</span>
+          <span>무의미한 미팅 비용 청구서</span>
         </p>
         <div>
           <h1 className="guide-title">회의 비용 계산기</h1>
           <p className="hero-subtitle">
-            회의실 문이 닫히는 순간부터 미터기가 돌아갑니다. 참석 인원과 시간을 넣으면 이 회의가 치킨 몇 마리였는지
-            영수증으로 뽑아 드립니다.
+            회의실 문이 닫히고 첫 마디가 나오기도 전에 회사의 현금은 증발하기 시작합니다. 인원과 시간만 입력하면 이
+            탁상공론이 치킨 몇 마리 값인지 감사 영수증을 즉시 발행합니다.
           </p>
         </div>
       </header>

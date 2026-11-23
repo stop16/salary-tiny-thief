@@ -52,8 +52,8 @@ export function CalculatorCard() {
     <section className="receipt" aria-labelledby="home-receipt">
       <header className="receipt-head">
         <h2 id="home-receipt">월급 좀도둑</h2>
-        <p>(주)월급좀도둑</p>
-        <p>사업자번호 좀도둑-0037</p>
+        <p>(주)월급좀도둑 홀딩스</p>
+        <p>인허가번호 비동기휴식-0037</p>
         <p>{start ? timeOf(start) : "----.--.-- --:--:--"}</p>
       </header>
 
@@ -66,7 +66,7 @@ export function CalculatorCard() {
           ))}
         </div>
       ) : (
-        <p className="receipt-kind">[ 이 페이지 열람 ]</p>
+        <p className="receipt-kind">[ 비생산적 체류 실시간 정산 ]</p>
       )}
       <table className="receipt-items">
         <thead>
@@ -108,14 +108,14 @@ export function CalculatorCard() {
       <p className="receipt-fine">세전 금액, 4대 보험 미공제</p>
 
       <div className="receipt-loot">
-        <p className="receipt-kind">[ 교환 가능 품목 ]</p>
+        <p className="receipt-kind">[ 현물 인센티브 환산 ]</p>
         <p className="receipt-loot-name">
-          {got ? `${got.name} × ${count.toLocaleString("ko-KR")}${got.unit}` : "아직 없음"}
+          {got ? `${got.name} × ${count.toLocaleString("ko-KR")}${got.unit}` : "승인 대기 중"}
         </p>
-        <p className="receipt-loot-line">{got ? got.line : "휴지 한 칸이 2원입니다. 조금만 버티세요."}</p>
+        <p className="receipt-loot-line">{got ? got.line : "휴지 한 칸이 2원입니다. 숨만 쉬어도 KPI가 달성됩니다."}</p>
         {next && (
           <p className="receipt-fine">
-            다음 품목 {next.name}까지 {Math.max(0, Math.ceil(next.price - won)).toLocaleString("ko-KR")}원
+            차기 보상 {next.name}까지 {Math.max(0, Math.ceil(next.price - won)).toLocaleString("ko-KR")}원
           </p>
         )}
       </div>
@@ -126,13 +126,13 @@ export function CalculatorCard() {
         ))}
       </div>
       <p className="receipt-thanks">
-        *** 고객 보관용 ***
+        *** 임직원 기밀 영수증 ***
         <br />
-        팀장님께는 비밀로 해 주세요
+        인사팀 적발 시 본사는 어떠한 책임도 지지 않습니다
       </p>
 
       <Link href="/salary-calculator" className="receipt-link">
-        세금 떼고 정산하기 →
+        세금 공제 후 순수익 정산하기 →
       </Link>
     </section>
   );

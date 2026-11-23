@@ -228,9 +228,9 @@ export function MeetingCalculator() {
 
       <section className="receipt meet-receipt" aria-labelledby="meet-receipt">
         <header className="receipt-head">
-          <h2 id="meet-receipt">회의 영수증</h2>
-          <p>(주)월급좀도둑 대회의실</p>
-          <p>안건: 다음 회의 일정 정하기</p>
+          <h2 id="meet-receipt">회의 감사 영수증</h2>
+          <p>(주)월급좀도둑 홀딩스 대회의실</p>
+          <p>안건: 다음 회의 날짜를 정하기 위한 사전 회의</p>
           <p>{timer.startedAt ? timeOf(timer.startedAt) : "----.--.-- --:--"}</p>
         </header>
 
@@ -321,9 +321,9 @@ export function MeetingCalculator() {
           ))}
         </div>
         <p className="receipt-thanks">
-          *** 참석자 보관용 ***
+          *** 내부 감사 제출용 ***
           <br />
-          이 회의는 메일로 대체될 수 있었습니다
+          이 회의는 슬랙 메시지 2줄로 대체 가능했습니다
         </p>
 
         <Link href="/salary-calculator" className="receipt-link">

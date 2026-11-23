@@ -93,12 +93,12 @@ export function monthlyDeductions(monthly: number): Deductions {
 }
 
 export const DEDUCTION_LABELS: Record<keyof Deductions, { name: string; joke: string }> = {
-  pension: { name: "국민연금", joke: "65세의 내가 고마워할 루팡" },
-  health: { name: "건강보험", joke: "루팡하다 생긴 거북목 치료비" },
-  longTermCare: { name: "장기요양보험", joke: "건강보험료에 또 붙는 보험료" },
-  employment: { name: "고용보험", joke: "들키면 쓸 일이 생길 수도" },
-  incomeTax: { name: "소득세", joke: "국가도 루팡 소득을 놓치지 않습니다" },
-  localTax: { name: "지방소득세", joke: "소득세의 10%, 동네에서도 한 입" },
+  pension: { name: "국민연금", joke: "미래의 나에게 보내는 비동기 연금 투자" },
+  health: { name: "건강보험", joke: "가짜 화면을 뚫어져라 쳐다본 안구 피로 보상금" },
+  longTermCare: { name: "장기요양보험", joke: "건강보험에 얹어가는 프리미엄 부가세" },
+  employment: { name: "고용보험", joke: "비자발적 퇴근(권고사직) 대비 리스크 헤지" },
+  incomeTax: { name: "소득세", joke: "국세청은 당신의 딴짓에도 똑같이 과세합니다" },
+  localTax: { name: "지방소득세", joke: "지자체도 무임승차에 지분 10%를 요구합니다" },
 };
 
 export type Payslip = {

@@ -66,13 +66,13 @@ export default function ClaudeCodeGuide() {
     <>
       <header className="hero reveal" style={{ animationDelay: "40ms" }}>
         <p className="docno">
-          <span>번호표 02</span>
-          <span>위장 화면 사용 안내</span>
+          <span>솔루션 02</span>
+          <span>AI 책임 전가 매뉴얼</span>
         </p>
         <h1 className="guide-title">가짜 Claude Code 화면</h1>
         <p className="hero-subtitle">
-          AI에게 일을 맡겨 두고 기다리는 중이라면, 아무도 재촉하지 않습니다. 열심히 코드를 고치던 Claude Code가 과부하에
-          걸려 끝없이 대기하는 터미널 화면입니다. 설치도, 회원가입도 필요 없습니다.
+          현대인의 최첨단 면죄부. AI에게 거창한 리팩토링을 지시해 둔 뒤, 서버 과부하를 핑계로 합법적 커피 타임을 즐길 수
+          있는 엔터프라이즈 터미널 시뮬레이터입니다.
         </p>
       </header>
 

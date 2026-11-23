@@ -16,8 +16,8 @@ export function StealSummary({ screen, delay = 180 }: { screen?: ScreenId; delay
 
   const text =
     ms < 1000
-      ? `${screen ? "이 화면을" : "가짜 화면을"} 띄워 둔 시간은 몰래 기록됩니다. 그동안 훔친 월급을 계산해 드립니다.`
-      : `${screen ? "이 화면으로" : "지금까지"} ${formatDuration(ms)}, 월급 ${withObject(formatWon((ms / 1000) * wonPerSecond(salary)))} 좀도둑질했습니다.`;
+      ? `${screen ? "이 모듈의" : "위장 솔루션의"} 가동 시간은 은밀히 집계됩니다. 비공식 성과급을 즉시 확인하세요.`
+      : `${screen ? "이 모듈로" : "누적"} ${formatDuration(ms)} 가동, 급여 ${withObject(formatWon((ms / 1000) * wonPerSecond(salary)))} 합법적 회수 완료.`;
 
   return (
     <Link href="/salary-calculator" className="steal-summary glass reveal" style={{ animationDelay: `${delay}ms` }}>

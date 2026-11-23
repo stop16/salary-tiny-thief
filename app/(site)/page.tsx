@@ -36,36 +36,36 @@ export default function Landing() {
 
       <header className="home-intro">
         <p className="docno">
-          <span>문서번호 좀도둑-0037</span>
-          <span>보존기한 퇴근할 때까지</span>
+          <span>대외비 솔루션 브로슈어 #0037</span>
+          <span>보존기한 · 퇴근할 때까지</span>
         </p>
-        <h1 className="hero-title">월급 좀도둑</h1>
-        <p className="hero-subtitle">당신의 월급은 루팡이라 부르기엔 너무 적습니다...</p>
+        <h1 className="hero-title">월급 좀도둑 홀딩스</h1>
+        <p className="hero-subtitle">생산성은 과대평가되었습니다. 당신의 비동기적 휴식을 지금 바로 혁신하세요.</p>
         <p className="hero-subtitle">
-          월급 좀도둑은 일하는 척이 필요할 때 띄우는 가짜 업무 화면 모음입니다. Windows 업데이트, Excel 계산 중, Claude
-          Code, Codex 화면을 아무것도 설치하지 않고 브라우저에서 바로 전체 화면으로 띄울 수 있으며, 월급 좀도둑
-          계산기와 연봉별 단가표, 회의 비용 계산기, 직장생활 글을 모은 사내 게시판도 함께 비치되어 있습니다. 전부 웃자고
-          만든 패러디이며, 실제 업무 성과는 보장하지 않습니다.
+          월급 좀도둑 홀딩스는 땀 흘리지 않고도 바빠 보이는 엔터프라이즈급 위장 디스플레이를 무설치 SaaS 형태로
+          무상 제공합니다. Windows 업데이트, Excel 계산 지연, Claude Code·Codex 터미널을 원클릭 배포하고, 실시간
+          월급 회수 영수증과 연봉 단가표, 회의 인건비 청구서까지 한 번에 받아보세요. 전 세계 임원진과 인사팀이 가장
+          껄끄러워하는 비공식 복지 플랫폼입니다.
         </p>
       </header>
 
       <div className="home-main">
         <section id="screens" className="home-launch" aria-labelledby="home-screens">
           <div className="sec-head">
-            <h2 id="home-screens">지금 띄울 화면</h2>
-            <span>카드를 누르면 사용 안내 페이지로 이동하며, 설치 없이 바로 띄울 수 있습니다</span>
+            <h2 id="home-screens">배포 가능한 위장 솔루션</h2>
+            <span>카드를 누르면 도입 안내서로 이동하며, IT 팀 승인 없이 즉시 실행됩니다</span>
           </div>
           <LaunchPad quickLaunch />
         </section>
         <CalculatorCard />
       </div>
 
-      <ToolLinks title="월급과 회의 계산 도구" note="2026년 요율 기준 어림 계산" />
+      <ToolLinks title="근무 가치 환산 & 회의 감사 도구" note="2026년 요율 기반 어림 정산" />
 
       <section className="sec" aria-labelledby="home-posts">
         <div className="sec-head">
-          <h2 id="home-posts">사내 게시판</h2>
-          <span>최근 글</span>
+          <h2 id="home-posts">사내 윤리규범 위반 매거진</h2>
+          <span>임직원 필독</span>
         </div>
         <ul className="post-list">
           {posts.slice(0, 5).map((post) => (

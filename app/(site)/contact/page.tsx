@@ -20,13 +20,13 @@ export default function Contact() {
     <>
       <header className="hero reveal" style={{ animationDelay: "40ms" }}>
         <p className="docno">
-          <span>문의 접수처</span>
-          <span>담당자 1명</span>
+          <span>VIP 고객지원 및 IR 센터</span>
+          <span>상근 인력 1명 (자주 자리 비움)</span>
         </p>
         <h1 className="guide-title">연락처</h1>
         <p className="hero-subtitle">
-          {SITE_NAME}에 하고 싶은 말이 있다면 이메일로 보내 주세요. 개인이 운영하는 사이트라 답장이 조금 늦을 수
-          있습니다.
+          {SITE_NAME} 홀딩스에 제휴, 신규 위장 솔루션 제안, 혹은 감사팀 적발 후기를 보내실 분은 아래 창구로 연락해 주세요.
+          답장은 본사의 비동기적 휴식 철학에 따라 다소 지연될 수 있습니다.
         </p>
       </header>
 

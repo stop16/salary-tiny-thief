@@ -18,7 +18,7 @@ export function SiteNav() {
     <nav className="site-nav" aria-label="주 메뉴">
       {/* 어느 페이지에서든 바로 화면 고르는 곳으로 */}
       <Link href="/#screens" className="site-nav-cta">
-        화면 띄우기
+        솔루션 가동
       </Link>
       {links.map(({ href, label }) => {
         const current = pathname === href || pathname.startsWith(`${href}/`);
