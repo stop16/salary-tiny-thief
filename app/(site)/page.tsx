@@ -37,7 +37,7 @@ export default function Landing() {
       <header className="home-intro">
         <p className="docno">
           <span>대외비 솔루션 브로슈어 #0037</span>
-          <span>시안 A · 기업 홍보관 톤</span>
+          <span>보존기한 · 퇴근할 때까지</span>
         </p>
         <h1 className="hero-title">월급 좀도둑 홀딩스</h1>
         <p className="hero-subtitle">생산성은 과대평가되었습니다. 당신의 비동기적 휴식을 지금 바로 혁신하세요.</p>
