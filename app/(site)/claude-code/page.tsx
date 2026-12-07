@@ -3,6 +3,7 @@ import { GuideExtras } from "../_components/guide-extras";
 import { StealSummary } from "../_components/steal-summary";
 import ScreenLauncher from "../_components/screen-launcher";
 import { ScreenPreview } from "../_components/screen-preview";
+import { TitleLaunch } from "../_components/title-launch";
 
 export const metadata: Metadata = {
   title: "가짜 Claude Code 화면 - AI한테 일 시키는 척 모니터에 띄워두기",
@@ -69,7 +70,7 @@ export default function ClaudeCodeGuide() {
           <span>솔루션 02</span>
           <span>AI 책임 전가 매뉴얼</span>
         </p>
-        <h1 className="guide-title">가짜 Claude Code 화면</h1>
+        <TitleLaunch title="가짜 Claude Code 화면" href="/claude" />
         <p className="hero-subtitle">
           현대인의 최첨단 면죄부. AI에게 거창한 리팩토링을 지시해 둔 뒤, 서버 과부하를 핑계로 합법적 커피 타임을 즐길 수
           있는 엔터프라이즈 터미널 시뮬레이터입니다.

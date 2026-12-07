@@ -74,7 +74,13 @@ body:has(.landing) { background: #f3efe6; }
 /* ── 홈 머리 ── */
 .home-intro { padding: 44px 0 28px; }
 .docno { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 14px; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.hero-title { margin: 0; font-size: clamp(44px, 6.4vw, 76px); font-weight: 800; letter-spacing: -.05em; line-height: .98; }
+.hero-title { margin: 0; font-size: clamp(32px, 4.6vw, 54px); font-weight: 800; letter-spacing: -.045em; line-height: 1.12; text-wrap: balance; }
+/* 사이트 이름은 큰 제목 위에 작게: 모니터 너머로는 업무 문서 제목만 보이도록 */
+.hero-brand { display: block; margin-bottom: 10px; font-size: 15px; font-weight: 700; letter-spacing: -.01em; line-height: 1.4; color: var(--ink-3); }
+
+/* 첫 화면 맨 위의 패러디 안내 */
+.parody-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 20px 0 0; padding: 8px 12px; border: 1px dashed var(--ink-3); font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+.parody-note b { flex: none; padding: 1px 6px; border: 1px solid var(--stamp); color: var(--stamp); font-size: 12px; font-weight: 700; }
 .hero-subtitle { margin: 14px 0 0; max-width: 40em; font-size: clamp(16px, 1.8vw, 18px); line-height: 1.65; color: var(--ink-2); text-wrap: pretty; }
 
 /* 첫 화면: 왼쪽은 띄울 화면, 오른쪽은 영수증 */
@@ -99,8 +105,15 @@ body:has(.landing) { background: #f3efe6; }
 .launch-state { font-size: 12px; color: #777; font-variant-numeric: tabular-nums; }
 .launch-go { padding: 4px 10px; border: 1px solid #222; font-size: 13px; font-weight: 700; white-space: nowrap; transition: background .15s, color .15s; }
 .launch:hover .launch-go { background: #222; color: var(--sheet); }
-.launch-help { align-self: flex-start; margin-top: 10px; font-size: 12px; color: var(--ink-3); text-underline-offset: 3px; }
-.launch-help:hover { color: var(--ink); }
+/* 카드 아래 '즉시 배포': 안내서를 거치지 않고 바로 띄우는 큰 버튼 */
+.landing .launch-now {
+  display: flex; justify-content: center; align-items: center; margin-top: 8px; padding: 11px 14px;
+  border: 1px solid var(--ink); background: var(--ink); color: var(--sheet);
+  font-size: 15px; font-weight: 800; letter-spacing: -.01em; text-decoration: none;
+  transition: transform .1s, background .15s, color .15s;
+}
+.landing .launch-now:hover { background: var(--sheet); color: var(--ink); }
+.launch-now:active { transform: translateY(1px); }
 
 /* ── 영수증 (홈 오른쪽) ──
    감열지처럼 하얀 종이에 고정폭 글자, 아래쪽은 찢어낸 톱니 모양입니다. */
@@ -207,6 +220,10 @@ body:has(.landing) { background: #f3efe6; }
 .guide-back:hover { color: var(--ink); }
 .hero { padding: 28px 0 8px; }
 .hero .docno { margin-top: 8px; }
+/* 소개 페이지 제목과 '화면 띄우기' 버튼을 한 줄에 */
+.guide-title-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+.landing .title-launch { flex: none; margin-bottom: 6px; padding: 12px 22px; font-size: 16px; background: var(--ink); color: var(--paper); }
+.landing .title-launch:hover { background: var(--paper); color: var(--ink); }
 .guide-title { margin: 0; font-size: clamp(34px, 5.4vw, 56px); font-weight: 800; line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
 .feature-icon {
   width: 52px; height: 52px; display: grid; place-items: center; flex: none;
@@ -417,7 +434,7 @@ body:has(.landing) { background: #f3efe6; }
   .launch-desc { display: none; }
   .launch-foot { flex-direction: column; align-items: stretch; gap: 8px; }
   .launch-go { text-align: center; }
-  .launch-help { margin-top: 6px; }
+  .landing .launch-now { margin-top: 6px; padding: 10px 8px; font-size: 14px; }
 
   .post-card { grid-template-columns: 1fr; gap: 2px; padding: 14px 4px !important; }
   .post-card .post-category { order: -1; }
@@ -442,7 +459,7 @@ body:has(.landing) { background: #f3efe6; }
   .site-nav { gap: 8px 12px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn, .feature-cta, .calc-button, .launch, .launch-go, .calc-loot-bar span { transition: none; }
+  .btn, .feature-cta, .calc-button, .launch, .launch-go, .launch-now, .calc-loot-bar span { transition: none; }
 }
 
 /* ───────── 연봉별 단가표(/salary-table), 회의 비용 계산기(/meeting-cost), 도구 페이지 링크 ─────────

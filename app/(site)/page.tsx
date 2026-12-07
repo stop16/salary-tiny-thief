@@ -34,12 +34,22 @@ export default function Landing() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
+      {/* 패러디라는 점을 첫 화면 맨 위에서 먼저 밝혀 둡니다(바닥글에도 같은 안내가 있습니다). */}
+      <p className="parody-note">
+        <b>유머 패러디 사이트</b>
+        실제 프로그램을 설치하거나 회사 시스템에 접근하지 않는, 직장인을 위한 농담용 가짜 화면과 월급 계산기입니다.
+      </p>
+
+      {/* 모니터 너머로 보여도 업무 문서처럼 읽히게, 큰 제목은 결재 문서 제목으로 두고 사이트 이름은 작게 답니다. */}
       <header className="home-intro">
         <p className="docno">
           <span>대외비 솔루션 브로슈어 #0037</span>
           <span>보존기한: 퇴근할 때까지</span>
         </p>
-        <h1 className="hero-title">월급 좀도둑 홀딩스</h1>
+        <h1 className="hero-title">
+          <span className="hero-brand">{SITE_NAME} 홀딩스</span>
+          2026 하반기 업무 효율화 추진 계획
+        </h1>
         <p className="hero-subtitle">생산성은 과대평가되었습니다. 당신의 비동기적 휴식을 지금 바로 혁신하세요.</p>
         <p className="hero-subtitle">
           월급 좀도둑 홀딩스는 땀 흘리지 않고도 바빠 보이는 엔터프라이즈급 위장 디스플레이를 무설치 SaaS 형태로

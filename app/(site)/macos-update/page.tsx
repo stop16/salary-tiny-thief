@@ -4,6 +4,7 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { GuideExtras } from "../_components/guide-extras";
 import { StealSummary } from "../_components/steal-summary";
 import { ScreenPreview } from "../_components/screen-preview";
+import { TitleLaunch } from "../_components/title-launch";
 
 export const metadata: Metadata = {
   title: "가짜 맥 업데이트 화면 - 일하는 척 맥북에 띄워두기",
@@ -53,7 +54,7 @@ export default function MacosUpdateGuide() {
           <span>솔루션 05</span>
           <span>감성적 지연 매뉴얼</span>
         </p>
-        <h1 className="guide-title">가짜 맥 업데이트 화면</h1>
+        <TitleLaunch title="가짜 맥 업데이트 화면" href="/macosupdate" />
         <p className="hero-subtitle">
           텍스트 한 줄 없이 우아하게 일을 미루는 미니멀리즘의 정점. 진행 막대가 88% 부근에서 품격 있게 멈춰 서는
           macOS 업데이트 설치 화면을 무설치로 배포합니다.

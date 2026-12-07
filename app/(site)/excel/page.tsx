@@ -4,6 +4,7 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { GuideExtras } from "../_components/guide-extras";
 import { StealSummary } from "../_components/steal-summary";
 import { ScreenPreview } from "../_components/screen-preview";
+import { TitleLaunch } from "../_components/title-launch";
 
 export const metadata: Metadata = {
   title: "가짜 엑셀 계산 중 화면 - 보고서 돌리는 척 모니터에 띄워두기",
@@ -62,7 +63,7 @@ export default function ExcelGuide() {
           <span>솔루션 04</span>
           <span>무한 연산 연출 매뉴얼</span>
         </p>
-        <h1 className="guide-title">가짜 엑셀 계산 중 화면</h1>
+        <TitleLaunch title="가짜 엑셀 계산 중 화면" href="/xlsx" />
         <p className="hero-subtitle">
           &ldquo;매크로가 아직 돌고 있어서요.&rdquo; 104만 행의 분기 매출 보고서가 99%에서 다시 0%로 초기화되는 기적의
           무한 루프를 통해, 누구도 건드릴 수 없는 바쁜 직장인의 아우라를 제공합니다.

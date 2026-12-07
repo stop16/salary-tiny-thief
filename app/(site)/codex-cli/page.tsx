@@ -3,6 +3,7 @@ import { GuideExtras } from "../_components/guide-extras";
 import { StealSummary } from "../_components/steal-summary";
 import ScreenLauncher from "../_components/screen-launcher";
 import { ScreenPreview } from "../_components/screen-preview";
+import { TitleLaunch } from "../_components/title-launch";
 
 export const metadata: Metadata = {
   title: "가짜 Codex 화면 - 재연결만 하다 하루가 가는 AI 터미널 띄워두기",
@@ -69,7 +70,7 @@ export default function CodexGuide() {
           <span>솔루션 03</span>
           <span>네트워크 핑계 매뉴얼</span>
         </p>
-        <h1 className="guide-title">가짜 Codex 화면</h1>
+        <TitleLaunch title="가짜 Codex 화면" href="/codex" />
         <p className="hero-subtitle">
           &ldquo;사내 와이파이가 또 불안정하네요&rdquo; 한마디로 오후를 통째로 방어하세요. 중요한 패치를 적용하다 연결이
           끊겨 재연결만 하염없이 시도하는 비운의 개발자 연출 패키지입니다.

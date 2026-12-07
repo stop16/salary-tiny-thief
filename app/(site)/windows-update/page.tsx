@@ -4,6 +4,7 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { GuideExtras } from "../_components/guide-extras";
 import { StealSummary } from "../_components/steal-summary";
 import { ScreenPreview } from "../_components/screen-preview";
+import { TitleLaunch } from "../_components/title-launch";
 
 export const metadata: Metadata = {
   title: "가짜 윈도우 업데이트 화면 - 일하는 척 모니터에 띄워두기",
@@ -57,7 +58,7 @@ export default function WindowsUpdateGuide() {
           <span>솔루션 01</span>
           <span>무응답 위장 매뉴얼</span>
         </p>
-        <h1 className="guide-title">가짜 윈도우 업데이트 화면</h1>
+        <TitleLaunch title="가짜 윈도우 업데이트 화면" href="/win11update" />
         <p className="hero-subtitle">
           최고의 작업은 아무것도 하지 않는 작업입니다. 37%에서 한 치의 오차도 없이 영원히 멈춰 있는 프리미엄 Windows 11
           업데이트 디스플레이를 무설치로 배포합니다.
